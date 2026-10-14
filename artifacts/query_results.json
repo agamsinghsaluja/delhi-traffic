@@ -1,0 +1,1595 @@
+{
+  "timezone": "Asia/Kolkata",
+  "queries": [
+    {
+      "name": "average_density_by_hour",
+      "sql": "-- All available dates and cameras, one equal weight per retained camera-minute.\nSELECT t.hour AS hour_ist, COUNT(*) AS camera_minutes,\n       ROUND(AVG(f.queue_mean), 6) AS queue_mean,\n       ROUND(AVG(f.stop_mean), 6) AS stop_mean\nFROM FactTrafficMinute AS f\nJOIN DimTime AS t USING (time_key)\nGROUP BY t.hour\nORDER BY t.hour;",
+      "columns": [
+        "hour_ist",
+        "camera_minutes",
+        "queue_mean",
+        "stop_mean"
+      ],
+      "row_count": 15,
+      "rows": [
+        {
+          "hour_ist": 7,
+          "camera_minutes": 14400,
+          "queue_mean": 0.262575,
+          "stop_mean": 0.211378
+        },
+        {
+          "hour_ist": 8,
+          "camera_minutes": 14400,
+          "queue_mean": 0.371743,
+          "stop_mean": 0.291114
+        },
+        {
+          "hour_ist": 9,
+          "camera_minutes": 14400,
+          "queue_mean": 0.428841,
+          "stop_mean": 0.319425
+        },
+        {
+          "hour_ist": 10,
+          "camera_minutes": 14400,
+          "queue_mean": 0.460468,
+          "stop_mean": 0.337457
+        },
+        {
+          "hour_ist": 11,
+          "camera_minutes": 14400,
+          "queue_mean": 0.48254,
+          "stop_mean": 0.349491
+        },
+        {
+          "hour_ist": 12,
+          "camera_minutes": 14400,
+          "queue_mean": 0.477393,
+          "stop_mean": 0.341941
+        },
+        {
+          "hour_ist": 13,
+          "camera_minutes": 14400,
+          "queue_mean": 0.455941,
+          "stop_mean": 0.324333
+        },
+        {
+          "hour_ist": 14,
+          "camera_minutes": 14400,
+          "queue_mean": 0.447386,
+          "stop_mean": 0.316496
+        },
+        {
+          "hour_ist": 15,
+          "camera_minutes": 14400,
+          "queue_mean": 0.438028,
+          "stop_mean": 0.310459
+        },
+        {
+          "hour_ist": 16,
+          "camera_minutes": 14400,
+          "queue_mean": 0.417402,
+          "stop_mean": 0.290728
+        },
+        {
+          "hour_ist": 17,
+          "camera_minutes": 14400,
+          "queue_mean": 0.423088,
+          "stop_mean": 0.290209
+        },
+        {
+          "hour_ist": 18,
+          "camera_minutes": 14400,
+          "queue_mean": 0.534916,
+          "stop_mean": 0.379319
+        },
+        {
+          "hour_ist": 19,
+          "camera_minutes": 14400,
+          "queue_mean": 0.562493,
+          "stop_mean": 0.403072
+        },
+        {
+          "hour_ist": 20,
+          "camera_minutes": 14400,
+          "queue_mean": 0.537962,
+          "stop_mean": 0.39435
+        },
+        {
+          "hour_ist": 21,
+          "camera_minutes": 14400,
+          "queue_mean": 0.50757,
+          "stop_mean": 0.392306
+        }
+      ]
+    },
+    {
+      "name": "regime_frequency_by_approach_hour",
+      "sql": "-- Shares use classified minutes only; missing-history minutes have NULL regimes.\nWITH counts AS (\n    SELECT c.approach, t.hour AS hour_ist, f.cluster_id, f.regime_name,\n           COUNT(*) AS camera_minutes\n    FROM FactTrafficMinute AS f\n    JOIN DimCamera AS c USING (camera_key)\n    JOIN DimTime AS t USING (time_key)\n    WHERE f.cluster_id IS NOT NULL\n    GROUP BY c.approach, t.hour, f.cluster_id, f.regime_name\n)\nSELECT approach, hour_ist, cluster_id, regime_name, camera_minutes,\n       ROUND(100.0 * camera_minutes /\n             SUM(camera_minutes) OVER (PARTITION BY approach, hour_ist), 2) AS share_pct\nFROM counts\nORDER BY approach, hour_ist, cluster_id;",
+      "columns": [
+        "approach",
+        "hour_ist",
+        "cluster_id",
+        "regime_name",
+        "camera_minutes",
+        "share_pct"
+      ],
+      "row_count": 90,
+      "rows": [
+        {
+          "approach": 1,
+          "hour_ist": 7,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1862,
+          "share_pct": 42.32
+        },
+        {
+          "approach": 1,
+          "hour_ist": 7,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2538,
+          "share_pct": 57.68
+        },
+        {
+          "approach": 1,
+          "hour_ist": 8,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2851,
+          "share_pct": 59.4
+        },
+        {
+          "approach": 1,
+          "hour_ist": 8,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1949,
+          "share_pct": 40.6
+        },
+        {
+          "approach": 1,
+          "hour_ist": 9,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3352,
+          "share_pct": 69.83
+        },
+        {
+          "approach": 1,
+          "hour_ist": 9,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1448,
+          "share_pct": 30.17
+        },
+        {
+          "approach": 1,
+          "hour_ist": 10,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3901,
+          "share_pct": 81.27
+        },
+        {
+          "approach": 1,
+          "hour_ist": 10,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 899,
+          "share_pct": 18.73
+        },
+        {
+          "approach": 1,
+          "hour_ist": 11,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 4070,
+          "share_pct": 84.79
+        },
+        {
+          "approach": 1,
+          "hour_ist": 11,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 730,
+          "share_pct": 15.21
+        },
+        {
+          "approach": 1,
+          "hour_ist": 12,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3910,
+          "share_pct": 81.46
+        },
+        {
+          "approach": 1,
+          "hour_ist": 12,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 890,
+          "share_pct": 18.54
+        },
+        {
+          "approach": 1,
+          "hour_ist": 13,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3724,
+          "share_pct": 77.58
+        },
+        {
+          "approach": 1,
+          "hour_ist": 13,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1076,
+          "share_pct": 22.42
+        },
+        {
+          "approach": 1,
+          "hour_ist": 14,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3364,
+          "share_pct": 70.08
+        },
+        {
+          "approach": 1,
+          "hour_ist": 14,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1436,
+          "share_pct": 29.92
+        },
+        {
+          "approach": 1,
+          "hour_ist": 15,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2748,
+          "share_pct": 57.25
+        },
+        {
+          "approach": 1,
+          "hour_ist": 15,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2052,
+          "share_pct": 42.75
+        },
+        {
+          "approach": 1,
+          "hour_ist": 16,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2439,
+          "share_pct": 50.81
+        },
+        {
+          "approach": 1,
+          "hour_ist": 16,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2361,
+          "share_pct": 49.19
+        },
+        {
+          "approach": 1,
+          "hour_ist": 17,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2675,
+          "share_pct": 55.73
+        },
+        {
+          "approach": 1,
+          "hour_ist": 17,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2125,
+          "share_pct": 44.27
+        },
+        {
+          "approach": 1,
+          "hour_ist": 18,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3823,
+          "share_pct": 79.65
+        },
+        {
+          "approach": 1,
+          "hour_ist": 18,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 977,
+          "share_pct": 20.35
+        },
+        {
+          "approach": 1,
+          "hour_ist": 19,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 4121,
+          "share_pct": 85.85
+        },
+        {
+          "approach": 1,
+          "hour_ist": 19,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 679,
+          "share_pct": 14.15
+        },
+        {
+          "approach": 1,
+          "hour_ist": 20,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3847,
+          "share_pct": 80.15
+        },
+        {
+          "approach": 1,
+          "hour_ist": 20,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 953,
+          "share_pct": 19.85
+        },
+        {
+          "approach": 1,
+          "hour_ist": 21,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3547,
+          "share_pct": 73.9
+        },
+        {
+          "approach": 1,
+          "hour_ist": 21,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1253,
+          "share_pct": 26.1
+        },
+        {
+          "approach": 2,
+          "hour_ist": 7,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 644,
+          "share_pct": 14.64
+        },
+        {
+          "approach": 2,
+          "hour_ist": 7,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3756,
+          "share_pct": 85.36
+        },
+        {
+          "approach": 2,
+          "hour_ist": 8,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1645,
+          "share_pct": 34.27
+        },
+        {
+          "approach": 2,
+          "hour_ist": 8,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3155,
+          "share_pct": 65.73
+        },
+        {
+          "approach": 2,
+          "hour_ist": 9,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1763,
+          "share_pct": 36.73
+        },
+        {
+          "approach": 2,
+          "hour_ist": 9,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3037,
+          "share_pct": 63.27
+        },
+        {
+          "approach": 2,
+          "hour_ist": 10,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1900,
+          "share_pct": 39.58
+        },
+        {
+          "approach": 2,
+          "hour_ist": 10,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2900,
+          "share_pct": 60.42
+        },
+        {
+          "approach": 2,
+          "hour_ist": 11,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2196,
+          "share_pct": 45.75
+        },
+        {
+          "approach": 2,
+          "hour_ist": 11,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2604,
+          "share_pct": 54.25
+        },
+        {
+          "approach": 2,
+          "hour_ist": 12,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2231,
+          "share_pct": 46.48
+        },
+        {
+          "approach": 2,
+          "hour_ist": 12,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2569,
+          "share_pct": 53.52
+        },
+        {
+          "approach": 2,
+          "hour_ist": 13,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2113,
+          "share_pct": 44.02
+        },
+        {
+          "approach": 2,
+          "hour_ist": 13,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2687,
+          "share_pct": 55.98
+        },
+        {
+          "approach": 2,
+          "hour_ist": 14,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1890,
+          "share_pct": 39.38
+        },
+        {
+          "approach": 2,
+          "hour_ist": 14,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2910,
+          "share_pct": 60.63
+        },
+        {
+          "approach": 2,
+          "hour_ist": 15,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1672,
+          "share_pct": 34.83
+        },
+        {
+          "approach": 2,
+          "hour_ist": 15,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3128,
+          "share_pct": 65.17
+        },
+        {
+          "approach": 2,
+          "hour_ist": 16,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1486,
+          "share_pct": 30.96
+        },
+        {
+          "approach": 2,
+          "hour_ist": 16,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3314,
+          "share_pct": 69.04
+        },
+        {
+          "approach": 2,
+          "hour_ist": 17,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1576,
+          "share_pct": 32.83
+        },
+        {
+          "approach": 2,
+          "hour_ist": 17,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3224,
+          "share_pct": 67.17
+        },
+        {
+          "approach": 2,
+          "hour_ist": 18,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3187,
+          "share_pct": 66.4
+        },
+        {
+          "approach": 2,
+          "hour_ist": 18,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1613,
+          "share_pct": 33.6
+        },
+        {
+          "approach": 2,
+          "hour_ist": 19,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3947,
+          "share_pct": 82.23
+        },
+        {
+          "approach": 2,
+          "hour_ist": 19,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 853,
+          "share_pct": 17.77
+        },
+        {
+          "approach": 2,
+          "hour_ist": 20,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3856,
+          "share_pct": 80.33
+        },
+        {
+          "approach": 2,
+          "hour_ist": 20,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 944,
+          "share_pct": 19.67
+        },
+        {
+          "approach": 2,
+          "hour_ist": 21,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3663,
+          "share_pct": 76.31
+        },
+        {
+          "approach": 2,
+          "hour_ist": 21,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1137,
+          "share_pct": 23.69
+        },
+        {
+          "approach": 3,
+          "hour_ist": 7,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 833,
+          "share_pct": 18.93
+        },
+        {
+          "approach": 3,
+          "hour_ist": 7,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3567,
+          "share_pct": 81.07
+        },
+        {
+          "approach": 3,
+          "hour_ist": 8,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1222,
+          "share_pct": 25.46
+        },
+        {
+          "approach": 3,
+          "hour_ist": 8,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3578,
+          "share_pct": 74.54
+        },
+        {
+          "approach": 3,
+          "hour_ist": 9,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1613,
+          "share_pct": 33.6
+        },
+        {
+          "approach": 3,
+          "hour_ist": 9,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3187,
+          "share_pct": 66.4
+        },
+        {
+          "approach": 3,
+          "hour_ist": 10,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 1719,
+          "share_pct": 35.81
+        },
+        {
+          "approach": 3,
+          "hour_ist": 10,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 3081,
+          "share_pct": 64.19
+        },
+        {
+          "approach": 3,
+          "hour_ist": 11,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2064,
+          "share_pct": 43.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 11,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2736,
+          "share_pct": 57.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 12,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2169,
+          "share_pct": 45.19
+        },
+        {
+          "approach": 3,
+          "hour_ist": 12,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2631,
+          "share_pct": 54.81
+        },
+        {
+          "approach": 3,
+          "hour_ist": 13,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2112,
+          "share_pct": 44.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 13,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2688,
+          "share_pct": 56.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 14,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2273,
+          "share_pct": 47.35
+        },
+        {
+          "approach": 3,
+          "hour_ist": 14,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 2527,
+          "share_pct": 52.65
+        },
+        {
+          "approach": 3,
+          "hour_ist": 15,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2927,
+          "share_pct": 60.98
+        },
+        {
+          "approach": 3,
+          "hour_ist": 15,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1873,
+          "share_pct": 39.02
+        },
+        {
+          "approach": 3,
+          "hour_ist": 16,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2880,
+          "share_pct": 60.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 16,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1920,
+          "share_pct": 40.0
+        },
+        {
+          "approach": 3,
+          "hour_ist": 17,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 2918,
+          "share_pct": 60.79
+        },
+        {
+          "approach": 3,
+          "hour_ist": 17,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1882,
+          "share_pct": 39.21
+        },
+        {
+          "approach": 3,
+          "hour_ist": 18,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3662,
+          "share_pct": 76.29
+        },
+        {
+          "approach": 3,
+          "hour_ist": 18,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1138,
+          "share_pct": 23.71
+        },
+        {
+          "approach": 3,
+          "hour_ist": 19,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3583,
+          "share_pct": 74.65
+        },
+        {
+          "approach": 3,
+          "hour_ist": 19,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1217,
+          "share_pct": 25.35
+        },
+        {
+          "approach": 3,
+          "hour_ist": 20,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3429,
+          "share_pct": 71.44
+        },
+        {
+          "approach": 3,
+          "hour_ist": 20,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1371,
+          "share_pct": 28.56
+        },
+        {
+          "approach": 3,
+          "hour_ist": 21,
+          "cluster_id": 0,
+          "regime_name": "Higher density, building",
+          "camera_minutes": 3118,
+          "share_pct": 64.96
+        },
+        {
+          "approach": 3,
+          "hour_ist": 21,
+          "cluster_id": 1,
+          "regime_name": "Lower density, easing",
+          "camera_minutes": 1682,
+          "share_pct": 35.04
+        }
+      ]
+    },
+    {
+      "name": "weekday_vs_weekend",
+      "sql": "SELECT c.camera_id,\n       CASE d.is_weekend WHEN 1 THEN 'Weekend' ELSE 'Weekday' END AS day_type,\n       COUNT(DISTINCT d.date_key) AS recorded_days, COUNT(*) AS camera_minutes,\n       ROUND(AVG(f.queue_mean), 6) AS queue_mean,\n       ROUND(AVG(f.stop_mean), 6) AS stop_mean\nFROM FactTrafficMinute AS f\nJOIN DimDate AS d USING (date_key)\nJOIN DimCamera AS c USING (camera_key)\nGROUP BY c.camera_id, d.is_weekend\nORDER BY c.camera_id, d.is_weekend;",
+      "columns": [
+        "camera_id",
+        "day_type",
+        "recorded_days",
+        "camera_minutes",
+        "queue_mean",
+        "stop_mean"
+      ],
+      "row_count": 12,
+      "rows": [
+        {
+          "camera_id": 1,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.570968,
+          "stop_mean": 0.393597
+        },
+        {
+          "camera_id": 1,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.560811,
+          "stop_mean": 0.390746
+        },
+        {
+          "camera_id": 2,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.493714,
+          "stop_mean": 0.36609
+        },
+        {
+          "camera_id": 2,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.494279,
+          "stop_mean": 0.372936
+        },
+        {
+          "camera_id": 3,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.34755,
+          "stop_mean": 0.266286
+        },
+        {
+          "camera_id": 3,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.342603,
+          "stop_mean": 0.275051
+        },
+        {
+          "camera_id": 4,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.450782,
+          "stop_mean": 0.376478
+        },
+        {
+          "camera_id": 4,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.443607,
+          "stop_mean": 0.373595
+        },
+        {
+          "camera_id": 5,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.391181,
+          "stop_mean": 0.233922
+        },
+        {
+          "camera_id": 5,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.37616,
+          "stop_mean": 0.221916
+        },
+        {
+          "camera_id": 6,
+          "day_type": "Weekday",
+          "recorded_days": 29,
+          "camera_minutes": 26100,
+          "queue_mean": 0.479913,
+          "stop_mean": 0.343976
+        },
+        {
+          "camera_id": 6,
+          "day_type": "Weekend",
+          "recorded_days": 11,
+          "camera_minutes": 9900,
+          "queue_mean": 0.477484,
+          "stop_mean": 0.347861
+        }
+      ]
+    },
+    {
+      "name": "accuracy_errors_by_camera",
+      "sql": "SELECT p.model_name, c.camera_id, COUNT(*) AS predictions,\n       SUM(p.correct) AS correct, SUM(1 - p.correct) AS errors,\n       ROUND(100.0 * AVG(p.correct), 2) AS accuracy_pct\nFROM FactPrediction AS p\nJOIN DimCamera AS c USING (camera_key)\nJOIN DimDate AS d USING (date_key)\nWHERE d.partition = 'test'\nGROUP BY p.model_name, c.camera_id\nORDER BY p.model_name, c.camera_id;",
+      "columns": [
+        "model_name",
+        "camera_id",
+        "predictions",
+        "correct",
+        "errors",
+        "accuracy_pct"
+      ],
+      "row_count": 24,
+      "rows": [
+        {
+          "model_name": "KNN-A",
+          "camera_id": 1,
+          "predictions": 7120,
+          "correct": 5311,
+          "errors": 1809,
+          "accuracy_pct": 74.59
+        },
+        {
+          "model_name": "KNN-A",
+          "camera_id": 2,
+          "predictions": 7120,
+          "correct": 3884,
+          "errors": 3236,
+          "accuracy_pct": 54.55
+        },
+        {
+          "model_name": "KNN-A",
+          "camera_id": 3,
+          "predictions": 7120,
+          "correct": 5783,
+          "errors": 1337,
+          "accuracy_pct": 81.22
+        },
+        {
+          "model_name": "KNN-A",
+          "camera_id": 4,
+          "predictions": 7120,
+          "correct": 3344,
+          "errors": 3776,
+          "accuracy_pct": 46.97
+        },
+        {
+          "model_name": "KNN-A",
+          "camera_id": 5,
+          "predictions": 7120,
+          "correct": 5174,
+          "errors": 1946,
+          "accuracy_pct": 72.67
+        },
+        {
+          "model_name": "KNN-A",
+          "camera_id": 6,
+          "predictions": 7120,
+          "correct": 3333,
+          "errors": 3787,
+          "accuracy_pct": 46.81
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 1,
+          "predictions": 7120,
+          "correct": 5347,
+          "errors": 1773,
+          "accuracy_pct": 75.1
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 2,
+          "predictions": 7120,
+          "correct": 3715,
+          "errors": 3405,
+          "accuracy_pct": 52.18
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 3,
+          "predictions": 7120,
+          "correct": 5799,
+          "errors": 1321,
+          "accuracy_pct": 81.45
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 4,
+          "predictions": 7120,
+          "correct": 3413,
+          "errors": 3707,
+          "accuracy_pct": 47.94
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 5,
+          "predictions": 7120,
+          "correct": 5156,
+          "errors": 1964,
+          "accuracy_pct": 72.42
+        },
+        {
+          "model_name": "KNN-B",
+          "camera_id": 6,
+          "predictions": 7120,
+          "correct": 3309,
+          "errors": 3811,
+          "accuracy_pct": 46.47
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 1,
+          "predictions": 7120,
+          "correct": 1751,
+          "errors": 5369,
+          "accuracy_pct": 24.59
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 2,
+          "predictions": 7120,
+          "correct": 2678,
+          "errors": 4442,
+          "accuracy_pct": 37.61
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 3,
+          "predictions": 7120,
+          "correct": 2619,
+          "errors": 4501,
+          "accuracy_pct": 36.78
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 4,
+          "predictions": 7120,
+          "correct": 2136,
+          "errors": 4984,
+          "accuracy_pct": 30.0
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 5,
+          "predictions": 7120,
+          "correct": 2155,
+          "errors": 4965,
+          "accuracy_pct": 30.27
+        },
+        {
+          "model_name": "Majority",
+          "camera_id": 6,
+          "predictions": 7120,
+          "correct": 1715,
+          "errors": 5405,
+          "accuracy_pct": 24.09
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 1,
+          "predictions": 7120,
+          "correct": 5633,
+          "errors": 1487,
+          "accuracy_pct": 79.12
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 2,
+          "predictions": 7120,
+          "correct": 5361,
+          "errors": 1759,
+          "accuracy_pct": 75.29
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 3,
+          "predictions": 7120,
+          "correct": 5864,
+          "errors": 1256,
+          "accuracy_pct": 82.36
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 4,
+          "predictions": 7120,
+          "correct": 5379,
+          "errors": 1741,
+          "accuracy_pct": 75.55
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 5,
+          "predictions": 7120,
+          "correct": 5552,
+          "errors": 1568,
+          "accuracy_pct": 77.98
+        },
+        {
+          "model_name": "Persistence",
+          "camera_id": 6,
+          "predictions": 7120,
+          "correct": 5355,
+          "errors": 1765,
+          "accuracy_pct": 75.21
+        }
+      ]
+    },
+    {
+      "name": "high_class_misses_by_hour",
+      "sql": "-- Hour is forecast ISSUE time, not target time. A miss is actual HIGH predicted otherwise.\nSELECT t.hour AS issue_hour_ist, p.model_name, COUNT(*) AS actual_high,\n       SUM(CASE WHEN p.predicted_class <> 'HIGH' THEN 1 ELSE 0 END) AS high_misses,\n       ROUND(100.0 * SUM(CASE WHEN p.predicted_class <> 'HIGH' THEN 1 ELSE 0 END)\n             / COUNT(*), 2) AS miss_pct\nFROM FactPrediction AS p\nJOIN DimTime AS t USING (time_key)\nJOIN DimDate AS d USING (date_key)\nWHERE d.partition = 'test' AND p.actual_class = 'HIGH'\nGROUP BY t.hour, p.model_name\nORDER BY t.hour, p.model_name;",
+      "columns": [
+        "issue_hour_ist",
+        "model_name",
+        "actual_high",
+        "high_misses",
+        "miss_pct"
+      ],
+      "row_count": 60,
+      "rows": [
+        {
+          "issue_hour_ist": 7,
+          "model_name": "KNN-A",
+          "actual_high": 153,
+          "high_misses": 99,
+          "miss_pct": 64.71
+        },
+        {
+          "issue_hour_ist": 7,
+          "model_name": "KNN-B",
+          "actual_high": 153,
+          "high_misses": 94,
+          "miss_pct": 61.44
+        },
+        {
+          "issue_hour_ist": 7,
+          "model_name": "Majority",
+          "actual_high": 153,
+          "high_misses": 153,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 7,
+          "model_name": "Persistence",
+          "actual_high": 153,
+          "high_misses": 85,
+          "miss_pct": 55.56
+        },
+        {
+          "issue_hour_ist": 8,
+          "model_name": "KNN-A",
+          "actual_high": 781,
+          "high_misses": 220,
+          "miss_pct": 28.17
+        },
+        {
+          "issue_hour_ist": 8,
+          "model_name": "KNN-B",
+          "actual_high": 781,
+          "high_misses": 218,
+          "miss_pct": 27.91
+        },
+        {
+          "issue_hour_ist": 8,
+          "model_name": "Majority",
+          "actual_high": 781,
+          "high_misses": 781,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 8,
+          "model_name": "Persistence",
+          "actual_high": 781,
+          "high_misses": 160,
+          "miss_pct": 20.49
+        },
+        {
+          "issue_hour_ist": 9,
+          "model_name": "KNN-A",
+          "actual_high": 1267,
+          "high_misses": 252,
+          "miss_pct": 19.89
+        },
+        {
+          "issue_hour_ist": 9,
+          "model_name": "KNN-B",
+          "actual_high": 1267,
+          "high_misses": 252,
+          "miss_pct": 19.89
+        },
+        {
+          "issue_hour_ist": 9,
+          "model_name": "Majority",
+          "actual_high": 1267,
+          "high_misses": 1267,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 9,
+          "model_name": "Persistence",
+          "actual_high": 1267,
+          "high_misses": 154,
+          "miss_pct": 12.15
+        },
+        {
+          "issue_hour_ist": 10,
+          "model_name": "KNN-A",
+          "actual_high": 1514,
+          "high_misses": 342,
+          "miss_pct": 22.59
+        },
+        {
+          "issue_hour_ist": 10,
+          "model_name": "KNN-B",
+          "actual_high": 1514,
+          "high_misses": 335,
+          "miss_pct": 22.13
+        },
+        {
+          "issue_hour_ist": 10,
+          "model_name": "Majority",
+          "actual_high": 1514,
+          "high_misses": 1514,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 10,
+          "model_name": "Persistence",
+          "actual_high": 1514,
+          "high_misses": 180,
+          "miss_pct": 11.89
+        },
+        {
+          "issue_hour_ist": 11,
+          "model_name": "KNN-A",
+          "actual_high": 1678,
+          "high_misses": 390,
+          "miss_pct": 23.24
+        },
+        {
+          "issue_hour_ist": 11,
+          "model_name": "KNN-B",
+          "actual_high": 1678,
+          "high_misses": 369,
+          "miss_pct": 21.99
+        },
+        {
+          "issue_hour_ist": 11,
+          "model_name": "Majority",
+          "actual_high": 1678,
+          "high_misses": 1678,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 11,
+          "model_name": "Persistence",
+          "actual_high": 1678,
+          "high_misses": 196,
+          "miss_pct": 11.68
+        },
+        {
+          "issue_hour_ist": 12,
+          "model_name": "KNN-A",
+          "actual_high": 1719,
+          "high_misses": 502,
+          "miss_pct": 29.2
+        },
+        {
+          "issue_hour_ist": 12,
+          "model_name": "KNN-B",
+          "actual_high": 1719,
+          "high_misses": 499,
+          "miss_pct": 29.03
+        },
+        {
+          "issue_hour_ist": 12,
+          "model_name": "Majority",
+          "actual_high": 1719,
+          "high_misses": 1719,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 12,
+          "model_name": "Persistence",
+          "actual_high": 1719,
+          "high_misses": 206,
+          "miss_pct": 11.98
+        },
+        {
+          "issue_hour_ist": 13,
+          "model_name": "KNN-A",
+          "actual_high": 1679,
+          "high_misses": 485,
+          "miss_pct": 28.89
+        },
+        {
+          "issue_hour_ist": 13,
+          "model_name": "KNN-B",
+          "actual_high": 1679,
+          "high_misses": 478,
+          "miss_pct": 28.47
+        },
+        {
+          "issue_hour_ist": 13,
+          "model_name": "Majority",
+          "actual_high": 1679,
+          "high_misses": 1679,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 13,
+          "model_name": "Persistence",
+          "actual_high": 1679,
+          "high_misses": 184,
+          "miss_pct": 10.96
+        },
+        {
+          "issue_hour_ist": 14,
+          "model_name": "KNN-A",
+          "actual_high": 1442,
+          "high_misses": 607,
+          "miss_pct": 42.09
+        },
+        {
+          "issue_hour_ist": 14,
+          "model_name": "KNN-B",
+          "actual_high": 1442,
+          "high_misses": 588,
+          "miss_pct": 40.78
+        },
+        {
+          "issue_hour_ist": 14,
+          "model_name": "Majority",
+          "actual_high": 1442,
+          "high_misses": 1442,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 14,
+          "model_name": "Persistence",
+          "actual_high": 1442,
+          "high_misses": 234,
+          "miss_pct": 16.23
+        },
+        {
+          "issue_hour_ist": 15,
+          "model_name": "KNN-A",
+          "actual_high": 1066,
+          "high_misses": 538,
+          "miss_pct": 50.47
+        },
+        {
+          "issue_hour_ist": 15,
+          "model_name": "KNN-B",
+          "actual_high": 1066,
+          "high_misses": 538,
+          "miss_pct": 50.47
+        },
+        {
+          "issue_hour_ist": 15,
+          "model_name": "Majority",
+          "actual_high": 1066,
+          "high_misses": 1066,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 15,
+          "model_name": "Persistence",
+          "actual_high": 1066,
+          "high_misses": 196,
+          "miss_pct": 18.39
+        },
+        {
+          "issue_hour_ist": 16,
+          "model_name": "KNN-A",
+          "actual_high": 707,
+          "high_misses": 483,
+          "miss_pct": 68.32
+        },
+        {
+          "issue_hour_ist": 16,
+          "model_name": "KNN-B",
+          "actual_high": 707,
+          "high_misses": 483,
+          "miss_pct": 68.32
+        },
+        {
+          "issue_hour_ist": 16,
+          "model_name": "Majority",
+          "actual_high": 707,
+          "high_misses": 707,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 16,
+          "model_name": "Persistence",
+          "actual_high": 707,
+          "high_misses": 160,
+          "miss_pct": 22.63
+        },
+        {
+          "issue_hour_ist": 17,
+          "model_name": "KNN-A",
+          "actual_high": 955,
+          "high_misses": 571,
+          "miss_pct": 59.79
+        },
+        {
+          "issue_hour_ist": 17,
+          "model_name": "KNN-B",
+          "actual_high": 955,
+          "high_misses": 608,
+          "miss_pct": 63.66
+        },
+        {
+          "issue_hour_ist": 17,
+          "model_name": "Majority",
+          "actual_high": 955,
+          "high_misses": 955,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 17,
+          "model_name": "Persistence",
+          "actual_high": 955,
+          "high_misses": 231,
+          "miss_pct": 24.19
+        },
+        {
+          "issue_hour_ist": 18,
+          "model_name": "KNN-A",
+          "actual_high": 1299,
+          "high_misses": 536,
+          "miss_pct": 41.26
+        },
+        {
+          "issue_hour_ist": 18,
+          "model_name": "KNN-B",
+          "actual_high": 1299,
+          "high_misses": 539,
+          "miss_pct": 41.49
+        },
+        {
+          "issue_hour_ist": 18,
+          "model_name": "Majority",
+          "actual_high": 1299,
+          "high_misses": 1299,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 18,
+          "model_name": "Persistence",
+          "actual_high": 1299,
+          "high_misses": 244,
+          "miss_pct": 18.78
+        },
+        {
+          "issue_hour_ist": 19,
+          "model_name": "KNN-A",
+          "actual_high": 1228,
+          "high_misses": 615,
+          "miss_pct": 50.08
+        },
+        {
+          "issue_hour_ist": 19,
+          "model_name": "KNN-B",
+          "actual_high": 1228,
+          "high_misses": 609,
+          "miss_pct": 49.59
+        },
+        {
+          "issue_hour_ist": 19,
+          "model_name": "Majority",
+          "actual_high": 1228,
+          "high_misses": 1228,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 19,
+          "model_name": "Persistence",
+          "actual_high": 1228,
+          "high_misses": 289,
+          "miss_pct": 23.53
+        },
+        {
+          "issue_hour_ist": 20,
+          "model_name": "KNN-A",
+          "actual_high": 1105,
+          "high_misses": 561,
+          "miss_pct": 50.77
+        },
+        {
+          "issue_hour_ist": 20,
+          "model_name": "KNN-B",
+          "actual_high": 1105,
+          "high_misses": 573,
+          "miss_pct": 51.86
+        },
+        {
+          "issue_hour_ist": 20,
+          "model_name": "Majority",
+          "actual_high": 1105,
+          "high_misses": 1105,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 20,
+          "model_name": "Persistence",
+          "actual_high": 1105,
+          "high_misses": 325,
+          "miss_pct": 29.41
+        },
+        {
+          "issue_hour_ist": 21,
+          "model_name": "KNN-A",
+          "actual_high": 958,
+          "high_misses": 550,
+          "miss_pct": 57.41
+        },
+        {
+          "issue_hour_ist": 21,
+          "model_name": "KNN-B",
+          "actual_high": 958,
+          "high_misses": 523,
+          "miss_pct": 54.59
+        },
+        {
+          "issue_hour_ist": 21,
+          "model_name": "Majority",
+          "actual_high": 958,
+          "high_misses": 958,
+          "miss_pct": 100.0
+        },
+        {
+          "issue_hour_ist": 21,
+          "model_name": "Persistence",
+          "actual_high": 958,
+          "high_misses": 275,
+          "miss_pct": 28.71
+        }
+      ]
+    }
+  ]
+}

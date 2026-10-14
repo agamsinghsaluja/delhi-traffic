@@ -1,0 +1,53 @@
+{
+  "train": {
+    "total": 128160,
+    "classes": {
+      "LOW": {
+        "count": 42293,
+        "percent": 33.00015605493133
+      },
+      "MEDIUM": {
+        "count": 43574,
+        "percent": 33.999687890137324
+      },
+      "HIGH": {
+        "count": 42293,
+        "percent": 33.00015605493133
+      }
+    }
+  },
+  "val": {
+    "total": 42720,
+    "classes": {
+      "LOW": {
+        "count": 15398,
+        "percent": 36.0440074906367
+      },
+      "MEDIUM": {
+        "count": 13832,
+        "percent": 32.37827715355805
+      },
+      "HIGH": {
+        "count": 13490,
+        "percent": 31.577715355805243
+      }
+    }
+  },
+  "test": {
+    "total": 42720,
+    "classes": {
+      "LOW": {
+        "count": 12115,
+        "percent": 28.359082397003743
+      },
+      "MEDIUM": {
+        "count": 13054,
+        "percent": 30.557116104868914
+      },
+      "HIGH": {
+        "count": 17551,
+        "percent": 41.08380149812734
+      }
+    }
+  }
+}

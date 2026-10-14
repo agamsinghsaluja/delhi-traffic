@@ -1,0 +1,56 @@
+{
+  "row_counts": {
+    "DimDate": 40,
+    "DimTime": 1440,
+    "DimCamera": 6,
+    "FactTrafficMinute": 216000,
+    "FactPrediction": 170880
+  },
+  "traffic_minutes_with_regimes": 214800,
+  "traffic_minutes_without_regimes": 1200,
+  "regime_policy": "Frozen TRAIN scaler/K-Means applied to all usable minutes with continuous five-minute history. No future target required. First five minutes per segment retain NULL regime.",
+  "prediction_time_semantics": "date_key/time_key identify forecast issue time in Asia/Kolkata. Fixed target horizon is +5 minutes; only saved Phase 6 test predictions loaded.",
+  "camera_view_mapping": "Odd cameras front, even cameras rear, following the paired-camera convention; a descriptive metadata mapping.",
+  "time_bands": {
+    "morning": "07:00-11:59",
+    "afternoon": "12:00-16:59",
+    "evening": "17:00-21:59",
+    "overnight": "22:00-06:59"
+  },
+  "checks": {
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "source_row_counts_match": true,
+    "saved_regime_assignments_match": true,
+    "test_accuracy_and_confusion_matrices_match_saved_metrics": true,
+    "predictions_only_in_test": true,
+    "queries_executed": 5
+  },
+  "prediction_accuracy_reconciliation": {
+    "KNN-A": {
+      "model_name": "KNN-A",
+      "n": 42720,
+      "correct": 26829,
+      "accuracy": 0.6280196629213484
+    },
+    "KNN-B": {
+      "model_name": "KNN-B",
+      "n": 42720,
+      "correct": 26739,
+      "accuracy": 0.6259129213483146
+    },
+    "Majority": {
+      "model_name": "Majority",
+      "n": 42720,
+      "correct": 13054,
+      "accuracy": 0.30557116104868914
+    },
+    "Persistence": {
+      "model_name": "Persistence",
+      "n": 42720,
+      "correct": 33144,
+      "accuracy": 0.7758426966292135
+    }
+  },
+  "diagram_dpi": 300
+}

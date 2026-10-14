@@ -1,0 +1,104 @@
+{
+  "source": "data/processed/camera_minute.parquet",
+  "timezone": "Asia/Kolkata",
+  "method": "Sorted observed whole dates; first 60% train, next 20% val, remaining 20% test. No random split.",
+  "rounding": "Floor train and validation date counts; remainder assigned to test.",
+  "partitions": {
+    "train": {
+      "dates": [
+        "2020-09-12",
+        "2020-09-13",
+        "2020-09-14",
+        "2020-09-15",
+        "2020-09-16",
+        "2020-09-17",
+        "2020-09-18",
+        "2020-09-19",
+        "2020-09-20",
+        "2020-09-22",
+        "2020-09-23",
+        "2020-09-26",
+        "2020-09-29",
+        "2020-09-30",
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03",
+        "2020-10-04",
+        "2020-10-05",
+        "2020-10-06",
+        "2020-10-07",
+        "2020-10-08",
+        "2020-10-09",
+        "2020-10-10"
+      ],
+      "date_count": 24,
+      "first_date": "2020-09-12",
+      "last_date": "2020-10-10",
+      "row_count": 129600,
+      "rows_per_camera": {
+        "1": 21600,
+        "2": 21600,
+        "3": 21600,
+        "4": 21600,
+        "5": 21600,
+        "6": 21600
+      }
+    },
+    "val": {
+      "dates": [
+        "2020-11-16",
+        "2020-11-17",
+        "2020-11-18",
+        "2020-11-22",
+        "2020-11-23",
+        "2020-11-24",
+        "2020-11-25",
+        "2020-11-26"
+      ],
+      "date_count": 8,
+      "first_date": "2020-11-16",
+      "last_date": "2020-11-26",
+      "row_count": 43200,
+      "rows_per_camera": {
+        "1": 7200,
+        "2": 7200,
+        "3": 7200,
+        "4": 7200,
+        "5": 7200,
+        "6": 7200
+      }
+    },
+    "test": {
+      "dates": [
+        "2020-11-27",
+        "2020-11-28",
+        "2020-12-08",
+        "2020-12-15",
+        "2020-12-16",
+        "2020-12-17",
+        "2020-12-18",
+        "2020-12-19"
+      ],
+      "date_count": 8,
+      "first_date": "2020-11-27",
+      "last_date": "2020-12-19",
+      "row_count": 43200,
+      "rows_per_camera": {
+        "1": 7200,
+        "2": 7200,
+        "3": 7200,
+        "4": 7200,
+        "5": 7200,
+        "6": 7200
+      }
+    }
+  },
+  "checks": {
+    "total_dates": 40,
+    "total_rows": 216000,
+    "no_date_overlap": true,
+    "strict_chronological_order": true,
+    "all_dates_assigned": true,
+    "row_counts_reconcile": true
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "scope": "Only Sep12.csv contents inspected; other daily files inventoried only. No cleaning or aggregation.",
+  "selected_file": "data/interim/DelhiTrafficDensityDataset/Sep12.csv",
+  "raw_files": {
+    "data/raw/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/raw/DelhiTrafficDensityDataset.zip": {
+      "bytes": 103597381,
+      "sha256": "c18bee87288dbeb3e63104a3fd9fc796898a596083801357cd081649ced7cdcf"
+    }
+  },
+  "extracted_files": [
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec15.csv",
+      "bytes": 7489577
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec16.csv",
+      "bytes": 6556737
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec17.csv",
+      "bytes": 7508820
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec18.csv",
+      "bytes": 7574268
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec19.csv",
+      "bytes": 8075728
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Dec8.csv",
+      "bytes": 7312769
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov16.csv",
+      "bytes": 7444226
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov17.csv",
+      "bytes": 7530710
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov18.csv",
+      "bytes": 7522259
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov22.csv",
+      "bytes": 7517732
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov23.csv",
+      "bytes": 7471167
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov24.csv",
+      "bytes": 7453229
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov25.csv",
+      "bytes": 7431082
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov26.csv",
+      "bytes": 7513465
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov27.csv",
+      "bytes": 7594000
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Nov28.csv",
+      "bytes": 7558793
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct1.csv",
+      "bytes": 7512072
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct10.csv",
+      "bytes": 7507745
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct2.csv",
+      "bytes": 7463560
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct3.csv",
+      "bytes": 7509584
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct4.csv",
+      "bytes": 7484766
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct5.csv",
+      "bytes": 7526109
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct6.csv",
+      "bytes": 7537863
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct7.csv",
+      "bytes": 7525579
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct8.csv",
+      "bytes": 7532846
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Oct9.csv",
+      "bytes": 7505977
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep12.csv",
+      "bytes": 7466536
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep13.csv",
+      "bytes": 7416903
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep14.csv",
+      "bytes": 7454415
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep15.csv",
+      "bytes": 7482475
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep16.csv",
+      "bytes": 7486640
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep17.csv",
+      "bytes": 7498865
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep18.csv",
+      "bytes": 7509663
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep19.csv",
+      "bytes": 7490988
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep20.csv",
+      "bytes": 7460598
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep22.csv",
+      "bytes": 7508146
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep23.csv",
+      "bytes": 7486242
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep26.csv",
+      "bytes": 7452712
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep29.csv",
+      "bytes": 7497880
+    },
+    {
+      "path": "data/interim/DelhiTrafficDensityDataset/Sep30.csv",
+      "bytes": 7517638
+    }
+  ],
+  "daily_file_count": 40,
+  "columns_dtypes": {
+    "EpochTime": "int64",
+    "QueueDensity1": "float64",
+    "StopDensity1": "float64",
+    "QueueDensity2": "float64",
+    "StopDensity2": "float64",
+    "QueueDensity3": "float64",
+    "StopDensity3": "float64",
+    "QueueDensity4": "float64",
+    "StopDensity4": "float64",
+    "QueueDensity5": "float64",
+    "StopDensity5": "float64",
+    "QueueDensity6": "float64",
+    "StopDensity6": "float64"
+  },
+  "row_count": 54001,
+  "camera_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "layout": "Wide: each row contains one epoch second and queue/stop densities for every camera.",
+  "time": {
+    "timezone": "Asia/Kolkata",
+    "epoch_unit": "seconds",
+    "min": "2020-09-12T07:00:00+05:30",
+    "max": "2020-09-12T22:00:00+05:30",
+    "unique_dates": [
+      "2020-09-12"
+    ],
+    "missing_seconds_between_endpoints": 0
+  },
+  "rows_per_second_distribution": {
+    "1": 54001
+  },
+  "null_counts": {
+    "EpochTime": 0,
+    "QueueDensity1": 0,
+    "StopDensity1": 0,
+    "QueueDensity2": 0,
+    "StopDensity2": 0,
+    "QueueDensity3": 0,
+    "StopDensity3": 0,
+    "QueueDensity4": 0,
+    "StopDensity4": 0,
+    "QueueDensity5": 0,
+    "StopDensity5": 0,
+    "QueueDensity6": 0,
+    "StopDensity6": 0
+  },
+  "exact_duplicate_extra_rows": 0,
+  "conflicting_camera_timestamp_keys": 0,
+  "stop_gt_queue": 0,
+  "per_camera": {
+    "1": {
+      "queue": {
+        "min": 0.008648,
+        "max": 0.945774,
+        "mean": 0.5138557448936131
+      },
+      "stop": {
+        "min": 0.00072,
+        "max": 0.823422,
+        "mean": 0.35027786357660035
+      },
+      "null_count": {
+        "QueueDensity1": 0,
+        "StopDensity1": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "2": {
+      "queue": {
+        "min": 0.0561929999999999,
+        "max": 0.8650200000000001,
+        "mean": 0.46768266650617585
+      },
+      "stop": {
+        "min": 1.6e-05,
+        "max": 0.7926810000000001,
+        "mean": 0.3507051813670117
+      },
+      "null_count": {
+        "QueueDensity2": 0,
+        "StopDensity2": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "3": {
+      "queue": {
+        "min": 0.018184,
+        "max": 0.978719,
+        "mean": 0.283370505490639
+      },
+      "stop": {
+        "min": 0.008537,
+        "max": 0.9193,
+        "mean": 0.21609207938741873
+      },
+      "null_count": {
+        "QueueDensity3": 0,
+        "StopDensity3": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "4": {
+      "queue": {
+        "min": 0.0560019999999999,
+        "max": 0.959959,
+        "mean": 0.4389143216236736
+      },
+      "stop": {
+        "min": 0.000155,
+        "max": 0.943242,
+        "mean": 0.3649444696209329
+      },
+      "null_count": {
+        "QueueDensity4": 0,
+        "StopDensity4": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "5": {
+      "queue": {
+        "min": 0.012453,
+        "max": 0.97302,
+        "mean": 0.3735272420510731
+      },
+      "stop": {
+        "min": 1e-06,
+        "max": 0.914676,
+        "mean": 0.20631705440639989
+      },
+      "null_count": {
+        "QueueDensity5": 0,
+        "StopDensity5": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "6": {
+      "queue": {
+        "min": 0.098018,
+        "max": 0.965713,
+        "mean": 0.4906390281291087
+      },
+      "stop": {
+        "min": 0.0,
+        "max": 0.926419,
+        "mean": 0.34925157317457084
+      },
+      "null_count": {
+        "QueueDensity6": 0,
+        "StopDensity6": 0
+      },
+      "exact_duplicate_extra_rows": 0,
+      "conflicting_camera_timestamp_keys": 0,
+      "rows_in_conflicting_keys": 0,
+      "stop_gt_queue": 0,
+      "rows_per_second_distribution": {
+        "1": 54001
+      },
+      "gaps_over_one_second": 0,
+      "largest_timestamp_gaps": [
+        {
+          "from": "2020-09-12T07:00:00+05:30",
+          "to": "2020-09-12T07:00:01+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:01+05:30",
+          "to": "2020-09-12T07:00:02+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:02+05:30",
+          "to": "2020-09-12T07:00:03+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:03+05:30",
+          "to": "2020-09-12T07:00:04+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:04+05:30",
+          "to": "2020-09-12T07:00:05+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:05+05:30",
+          "to": "2020-09-12T07:00:06+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:06+05:30",
+          "to": "2020-09-12T07:00:07+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:07+05:30",
+          "to": "2020-09-12T07:00:08+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:08+05:30",
+          "to": "2020-09-12T07:00:09+05:30",
+          "seconds": 1.0
+        },
+        {
+          "from": "2020-09-12T07:00:09+05:30",
+          "to": "2020-09-12T07:00:10+05:30",
+          "seconds": 1.0
+        }
+      ]
+    }
+  },
+  "sampling_interpretation": "One wide row per observed second means six camera observations and twelve density values; twelve values is not twelve CSV rows.",
+  "claim_limits": "Full-day completeness and quality of other files are unverified. Filename inventory alone does not verify their dates or coverage.",
+  "licence": {
+    "status": "No explicit licence found in repository root listing or README inspected on 2026-10-14; permission terms remain unspecified.",
+    "sources": [
+      "https://github.com/delhi-trafficdensity-dataset/delhi-trafficdensity-dataset.github.io",
+      "https://delhi-trafficdensity-dataset.github.io/"
+    ],
+    "checked_on": "2026-10-14",
+    "method": "Manual source inspection; retained finding, not a fresh network check on rerun."
+  },
+  "sample_rows": 20
+}

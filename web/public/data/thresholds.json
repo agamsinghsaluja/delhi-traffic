@@ -1,0 +1,22 @@
+{
+  "fit_partition": "train",
+  "target": "stop_mean at ts + 5 minutes",
+  "fit_rows": 128160,
+  "percentiles": [
+    33,
+    67
+  ],
+  "interpolation": "linear",
+  "lower": 0.24242218033333332,
+  "upper": 0.4102306565,
+  "class_rules": {
+    "LOW": "target_stop <= lower",
+    "MEDIUM": "lower < target_stop <= upper",
+    "HIGH": "target_stop > upper"
+  },
+  "frozen_for": [
+    "val",
+    "test"
+  ],
+  "scope": "Global thresholds pooled across cameras, after feature/target eligibility filtering."
+}

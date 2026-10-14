@@ -1,0 +1,14 @@
+{
+  "algorithm": "SHA-256",
+  "raw_files": {
+    "data/raw/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/raw/DelhiTrafficDensityDataset.zip": {
+      "bytes": 103597381,
+      "sha256": "c18bee87288dbeb3e63104a3fd9fc796898a596083801357cd081649ced7cdcf"
+    }
+  },
+  "unchanged_during_run": true
+}

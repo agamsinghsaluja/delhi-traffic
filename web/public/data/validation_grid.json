@@ -1,0 +1,340 @@
+{
+  "selection_metric": "validation macro-F1",
+  "selection_tie_break": "smaller n_neighbors, then uniform weighting",
+  "train_rows": 128160,
+  "validation_rows": 42720,
+  "training_subsampled": false,
+  "feature_columns_A": [
+    "q_now",
+    "s_now",
+    "q_lag1",
+    "s_lag1",
+    "q_lag5",
+    "s_lag5",
+    "q_roll5",
+    "s_roll5",
+    "dq5",
+    "ds5",
+    "q_std",
+    "s_std",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "camera_1",
+    "camera_2",
+    "camera_3",
+    "camera_4",
+    "camera_5",
+    "camera_6"
+  ],
+  "feature_columns_B": [
+    "q_now",
+    "s_now",
+    "q_lag1",
+    "s_lag1",
+    "q_lag5",
+    "s_lag5",
+    "q_roll5",
+    "s_roll5",
+    "dq5",
+    "ds5",
+    "q_std",
+    "s_std",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "camera_1",
+    "camera_2",
+    "camera_3",
+    "camera_4",
+    "camera_5",
+    "camera_6",
+    "centroid_distance_0",
+    "centroid_distance_1"
+  ],
+  "preprocessing": "StandardScaler on all A features including time and camera one-hot, fitted on TRAIN. B appends unscaled Euclidean distances in the frozen standardized K-Means space.",
+  "neighbor_search": "Exact Euclidean brute force. Compute 15 neighbors once per variant and reuse prefixes for the validation grid.",
+  "baselines": {
+    "Majority": {
+      "accuracy": 0.32378277153558055,
+      "macro_f1": 0.16305936719007874,
+      "high_recall": 0.0,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15398
+        },
+        "MEDIUM": {
+          "precision": 0.32378277153558055,
+          "recall": 1.0,
+          "f1": 0.4891781015702362,
+          "support": 13832
+        },
+        "HIGH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 13490
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          15398,
+          0
+        ],
+        [
+          0,
+          13832,
+          0
+        ],
+        [
+          0,
+          13490,
+          0
+        ]
+      ]
+    },
+    "Persistence": {
+      "accuracy": 0.7160112359550562,
+      "macro_f1": 0.7123998630953103,
+      "high_recall": 0.7366197183098592,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.8039707016191211,
+          "recall": 0.8126380049357059,
+          "f1": 0.8082811187907758,
+          "support": 15398
+        },
+        "MEDIUM": {
+          "precision": 0.5925440512596476,
+          "recall": 0.5883458646616542,
+          "f1": 0.5904374954654285,
+          "support": 13832
+        },
+        "HIGH": {
+          "precision": 0.7403516614513486,
+          "recall": 0.7366197183098592,
+          "f1": 0.7384809750297265,
+          "support": 13490
+        }
+      },
+      "confusion_matrix": [
+        [
+          12513,
+          2649,
+          236
+        ],
+        [
+          2445,
+          8138,
+          3249
+        ],
+        [
+          606,
+          2947,
+          9937
+        ]
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "model": "KNN-A",
+      "n_neighbors": 3,
+      "weights": "uniform",
+      "accuracy": 0.5322565543071162,
+      "macro_f1": 0.5310410938986472,
+      "high_recall": 0.5399555226093402
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 3,
+      "weights": "distance",
+      "accuracy": 0.5363998127340824,
+      "macro_f1": 0.534709361139374,
+      "high_recall": 0.5142327650111194
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 5,
+      "weights": "uniform",
+      "accuracy": 0.5452247191011236,
+      "macro_f1": 0.5422378866427985,
+      "high_recall": 0.5296515937731653
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 5,
+      "weights": "distance",
+      "accuracy": 0.5449906367041198,
+      "macro_f1": 0.5432933615221334,
+      "high_recall": 0.512824314306894
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 7,
+      "weights": "uniform",
+      "accuracy": 0.5496722846441947,
+      "macro_f1": 0.546677160704191,
+      "high_recall": 0.5182357301704966
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 7,
+      "weights": "distance",
+      "accuracy": 0.5483614232209738,
+      "macro_f1": 0.5463308380616971,
+      "high_recall": 0.508524833209785
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 11,
+      "weights": "uniform",
+      "accuracy": 0.5539091760299626,
+      "macro_f1": 0.5510402983404508,
+      "high_recall": 0.5142327650111194
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 11,
+      "weights": "distance",
+      "accuracy": 0.5529260299625468,
+      "macro_f1": 0.5507337924359512,
+      "high_recall": 0.5043736100815419
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 15,
+      "weights": "uniform",
+      "accuracy": 0.5557818352059926,
+      "macro_f1": 0.5529133905841088,
+      "high_recall": 0.5063750926612305
+    },
+    {
+      "model": "KNN-A",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5562265917602996,
+      "macro_f1": 0.5538803419985068,
+      "high_recall": 0.5009636767976279
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 3,
+      "weights": "uniform",
+      "accuracy": 0.5349016853932584,
+      "macro_f1": 0.5338094373477857,
+      "high_recall": 0.5400296515937731
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 3,
+      "weights": "distance",
+      "accuracy": 0.5387172284644195,
+      "macro_f1": 0.5371457574511892,
+      "high_recall": 0.5143810229799852
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 5,
+      "weights": "uniform",
+      "accuracy": 0.5459503745318353,
+      "macro_f1": 0.5429050294332488,
+      "high_recall": 0.5295033358042995
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 5,
+      "weights": "distance",
+      "accuracy": 0.5455758426966292,
+      "macro_f1": 0.5438597138329445,
+      "high_recall": 0.5134173461823573
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 7,
+      "weights": "uniform",
+      "accuracy": 0.5516619850187265,
+      "macro_f1": 0.548609515626418,
+      "high_recall": 0.5194217939214233
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 7,
+      "weights": "distance",
+      "accuracy": 0.5507022471910112,
+      "macro_f1": 0.5486451697030779,
+      "high_recall": 0.5090437361008154
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 11,
+      "weights": "uniform",
+      "accuracy": 0.5553838951310861,
+      "macro_f1": 0.5523334431881168,
+      "high_recall": 0.5134173461823573
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 11,
+      "weights": "distance",
+      "accuracy": 0.5545880149812734,
+      "macro_f1": 0.5522602298418663,
+      "high_recall": 0.5020756115641216
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 15,
+      "weights": "uniform",
+      "accuracy": 0.5575140449438202,
+      "macro_f1": 0.5544059113606153,
+      "high_recall": 0.5067457375833951
+    },
+    {
+      "model": "KNN-B",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5571629213483146,
+      "macro_f1": 0.5545802962286627,
+      "high_recall": 0.49970348406226833
+    }
+  ],
+  "selected": {
+    "KNN-A": {
+      "model": "KNN-A",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5562265917602996,
+      "macro_f1": 0.5538803419985068,
+      "high_recall": 0.5009636767976279
+    },
+    "KNN-B": {
+      "model": "KNN-B",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5571629213483146,
+      "macro_f1": 0.5545802962286627,
+      "high_recall": 0.49970348406226833
+    }
+  },
+  "checks": {
+    "all_20_grid_combinations_scored": true,
+    "grid_votes_match_sklearn_on_validation_slice": true,
+    "selection_uses_validation_only": true,
+    "final_refit_train_only": true,
+    "model_serialization_predictions_match": true
+  }
+}

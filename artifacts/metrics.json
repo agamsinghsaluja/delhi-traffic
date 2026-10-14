@@ -1,0 +1,265 @@
+{
+  "input_sha256": {
+    "data/processed/features.parquet": "f956f2884f258ef808084c1aec8417aa51e24277eb660eb91fb16d62e29096b9",
+    "artifacts/thresholds.json": "5302efd19ab4d5fc7859a0a6e60c22708784fb3a52fc5f1b994b4c3c6f0d0ccc",
+    "artifacts/split.json": "c0986c17ce7576d8660359f728c60638f3d3b6d64e1d29116309eb34aa089d25",
+    "models/kmeans.joblib": "4cdde777f6d1146e65af549862ea2d3ce7e3eadf358f30ac6dbc186c1a5188a3",
+    "models/kmeans_scaler.joblib": "051e7acd277452dc6b74a20e30e5578974629885472465d63fb8383853e780cb"
+  },
+  "test_evaluation": "One prediction pass per locked model; reruns reuse stored results.",
+  "train_rows": 128160,
+  "test_rows": 42720,
+  "majority_class": "MEDIUM",
+  "selected_configs": {
+    "KNN-A": {
+      "model": "KNN-A",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5562265917602996,
+      "macro_f1": 0.5538803419985068,
+      "high_recall": 0.5009636767976279
+    },
+    "KNN-B": {
+      "model": "KNN-B",
+      "n_neighbors": 15,
+      "weights": "distance",
+      "accuracy": 0.5571629213483146,
+      "macro_f1": 0.5545802962286627,
+      "high_recall": 0.49970348406226833
+    }
+  },
+  "models": {
+    "Majority": {
+      "accuracy": 0.30557116104868914,
+      "macro_f1": 0.15603447245430965,
+      "high_recall": 0.0,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12115
+        },
+        "MEDIUM": {
+          "precision": 0.30557116104868914,
+          "recall": 1.0,
+          "f1": 0.468103417362929,
+          "support": 13054
+        },
+        "HIGH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 17551
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          12115,
+          0
+        ],
+        [
+          0,
+          13054,
+          0
+        ],
+        [
+          0,
+          17551,
+          0
+        ]
+      ],
+      "fit_seconds": 0.007779099978506565,
+      "predict_seconds": 0.0004844000795856118,
+      "predict_seconds_per_1000": 1.1338953173820501e-05,
+      "train_size": 128160,
+      "fit_note": "TRAIN only"
+    },
+    "Persistence": {
+      "accuracy": 0.7758426966292135,
+      "macro_f1": 0.7716537310785526,
+      "high_recall": 0.822289328243405,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.8366848489782627,
+          "recall": 0.8482872472141972,
+          "f1": 0.8424461021395196,
+          "support": 12115
+        },
+        "MEDIUM": {
+          "precision": 0.6505475859941385,
+          "recall": 0.6461620959092998,
+          "f1": 0.648347425057648,
+          "support": 13054
+        },
+        "HIGH": {
+          "precision": 0.8260546047736249,
+          "recall": 0.822289328243405,
+          "f1": 0.8241676660384901,
+          "support": 17551
+        }
+      },
+      "confusion_matrix": [
+        [
+          10277,
+          1710,
+          128
+        ],
+        [
+          1708,
+          8435,
+          2911
+        ],
+        [
+          298,
+          2821,
+          14432
+        ]
+      ],
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.0004956000484526157,
+      "predict_seconds_per_1000": 1.1601124729696062e-05,
+      "train_size": 128160,
+      "fit_note": "No classifier fit; reuses frozen TRAIN thresholds."
+    },
+    "KNN-A": {
+      "accuracy": 0.6280196629213484,
+      "macro_f1": 0.6321446928574428,
+      "high_recall": 0.6153495527320381,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.7432950191570882,
+          "recall": 0.7205943045810979,
+          "f1": 0.7317686504610227,
+          "support": 12115
+        },
+        "MEDIUM": {
+          "precision": 0.4850156156555253,
+          "recall": 0.5591389612379347,
+          "f1": 0.5194463224566772,
+          "support": 13054
+        },
+        "HIGH": {
+          "precision": 0.6781363807610197,
+          "recall": 0.6153495527320381,
+          "f1": 0.6452191056546286,
+          "support": 17551
+        }
+      },
+      "confusion_matrix": [
+        [
+          8730,
+          1817,
+          1568
+        ],
+        [
+          2197,
+          7299,
+          3558
+        ],
+        [
+          818,
+          5933,
+          10800
+        ]
+      ],
+      "fit_seconds": 0.0676266000373289,
+      "predict_seconds": 4.43094959994778,
+      "predict_seconds_per_1000": 0.10372073033585628,
+      "train_size": 128160,
+      "fit_note": "TRAIN only"
+    },
+    "KNN-B": {
+      "accuracy": 0.6259129213483146,
+      "macro_f1": 0.6298574120628805,
+      "high_recall": 0.6179135092017549,
+      "class_order": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "per_class": {
+        "LOW": {
+          "precision": 0.7451681566624095,
+          "recall": 0.7224102352455634,
+          "f1": 0.7336127409891031,
+          "support": 12115
+        },
+        "MEDIUM": {
+          "precision": 0.48168881095299115,
+          "recall": 0.5471119963229661,
+          "f1": 0.5123202180696532,
+          "support": 13054
+        },
+        "HIGH": {
+          "precision": 0.6716001981669557,
+          "recall": 0.6179135092017549,
+          "f1": 0.6436392771298851,
+          "support": 17551
+        }
+      },
+      "confusion_matrix": [
+        [
+          8752,
+          1824,
+          1539
+        ],
+        [
+          2148,
+          7142,
+          3764
+        ],
+        [
+          845,
+          5861,
+          10845
+        ]
+      ],
+      "fit_seconds": 0.07806700002402067,
+      "predict_seconds": 4.914409599965438,
+      "predict_seconds_per_1000": 0.1150376779018127,
+      "train_size": 128160,
+      "fit_note": "TRAIN only"
+    }
+  },
+  "timing_method": "Wall clock. KNN fit includes final scaler fit, training transform and classifier fit; excludes existing K-Means fit. Test predict includes feature transform and prediction. Four computation threads. Times are machine-specific.",
+  "timeline_example": {
+    "date": "2020-11-27",
+    "camera_id": 1
+  },
+  "checks": {
+    "all_20_grid_combinations_scored": true,
+    "grid_votes_match_sklearn_on_validation_slice": true,
+    "selection_uses_validation_only": true,
+    "final_refit_train_only": true,
+    "model_serialization_predictions_match": true,
+    "frozen_kmeans_and_thresholds_reused": true,
+    "no_duplicate_model_camera_timestamp": true,
+    "all_models_same_test_rows": true,
+    "test_predicted_once_per_model": true,
+    "predictions_roundtrip_matches": true
+  },
+  "prediction_rows": 170880,
+  "charts": [
+    "charts/model_test_confusion_matrices.png",
+    "charts/model_test_comparison.png",
+    "charts/model_test_prediction_timeline.png"
+  ],
+  "chart_dpi": 300
+}
