@@ -17,3 +17,5 @@ report/*.out
 report/*.toc
 .DS_Store
 Thumbs.db
+
+web/qa-downloads/

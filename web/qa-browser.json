@@ -1,0 +1,1660 @@
+{
+  "routes": [
+    {
+      "route": "overview",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "overview-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "dataset",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "dataset-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "cleaning",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "cleaning-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "patterns",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "patterns-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "features",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "features-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "regimes",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "regimes-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "models",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "models-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "timeline",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "timeline-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "predictor",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "predictor-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "schema",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "schema-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "sql",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "sql-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "exports",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "exports-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "about",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "about-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "guide",
+      "width": 1440,
+      "theme": "dark",
+      "screenshot": "guide-1440-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "overview",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "overview-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "dataset",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "dataset-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "cleaning",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "cleaning-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "patterns",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "patterns-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "features",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "features-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "regimes",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "regimes-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "models",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "models-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "timeline",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "timeline-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "predictor",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "predictor-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "schema",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "schema-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "sql",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "sql-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "exports",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "exports-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "about",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "about-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "guide",
+      "width": 1440,
+      "theme": "light",
+      "screenshot": "guide-1440-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "overview-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "dataset",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "dataset-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "cleaning",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "cleaning-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "patterns",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "patterns-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "features",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "features-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "regimes",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "regimes-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "models",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "models-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "timeline",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "timeline-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "predictor",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "predictor-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "schema",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "schema-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "sql",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "sql-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "exports",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "exports-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "about",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "about-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "guide",
+      "width": 768,
+      "theme": "dark",
+      "screenshot": "guide-768-dark.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "overview-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "dataset",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "dataset-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "cleaning",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "cleaning-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "patterns",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "patterns-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "features",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "features-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "regimes",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "regimes-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "models",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "models-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "timeline",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "timeline-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "predictor",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "predictor-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "schema",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "schema-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "sql",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "sql-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "exports",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "exports-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "about",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "about-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "route": "guide",
+      "width": 768,
+      "theme": "light",
+      "screenshot": "guide-768-light.png",
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "overview/raw-records/0",
+      "file": "raw-records.csv",
+      "bytes": 127,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/raw-records/1",
+      "file": "raw-records.json",
+      "bytes": 158,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/clean-camera-minutes/0",
+      "file": "clean-camera-minutes.csv",
+      "bytes": 859,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/clean-camera-minutes/1",
+      "file": "clean-camera-minutes.json",
+      "bytes": 2202,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/clean-camera-minutes/2",
+      "file": "clean-camera-minutes.png",
+      "bytes": 94942,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/observed-days/0",
+      "file": "observed-days.csv",
+      "bytes": 111,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/observed-days/1",
+      "file": "observed-days.json",
+      "bytes": 142,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/traffic-regimes/0",
+      "file": "traffic-regimes.csv",
+      "bytes": 106,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/traffic-regimes/1",
+      "file": "traffic-regimes.json",
+      "bytes": 137,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/best-knn-test-macro-f1/0",
+      "file": "best-knn-test-macro-f1.csv",
+      "bytes": 129,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/best-knn-test-macro-f1/1",
+      "file": "best-knn-test-macro-f1.json",
+      "bytes": 160,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/persistence-macro-f1/0",
+      "file": "persistence-macro-f1.csv",
+      "bytes": 112,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/persistence-macro-f1/1",
+      "file": "persistence-macro-f1.json",
+      "bytes": 143,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/pipeline/0",
+      "file": "pipeline.csv",
+      "bytes": 503,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/pipeline/1",
+      "file": "pipeline.json",
+      "bytes": 898,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/summary/0",
+      "file": "summary.csv",
+      "bytes": 585,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/summary/1",
+      "file": "summary.json",
+      "bytes": 644,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/regime-share/0",
+      "file": "regime-share.csv",
+      "bytes": 491,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/regime-share/1",
+      "file": "regime-share.json",
+      "bytes": 697,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/regime-share/2",
+      "file": "regime-share.png",
+      "bytes": 113414,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/model-performance/0",
+      "file": "model-performance.csv",
+      "bytes": 327,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/model-performance/1",
+      "file": "model-performance.json",
+      "bytes": 559,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/model-performance/2",
+      "file": "model-performance.png",
+      "bytes": 79434,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/key-findings/0",
+      "file": "key-findings.csv",
+      "bytes": 189,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/key-findings/1",
+      "file": "key-findings.json",
+      "bytes": 276,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/coverage/0",
+      "file": "coverage.csv",
+      "bytes": 859,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/coverage/1",
+      "file": "coverage.json",
+      "bytes": 2202,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/coverage/2",
+      "file": "coverage.png",
+      "bytes": 97902,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/integrity/0",
+      "file": "integrity.csv",
+      "bytes": 185,
+      "result": "PASS"
+    },
+    {
+      "label": "overview/integrity/1",
+      "file": "integrity.json",
+      "bytes": 292,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/source-column-schema/0",
+      "file": "source-column-schema.csv",
+      "bytes": 355,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/source-column-schema/1",
+      "file": "source-column-schema.json",
+      "bytes": 770,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/inspection-and-source-provenance/0",
+      "file": "inspection-and-source-provenance.csv",
+      "bytes": 13973,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/inspection-and-source-provenance/1",
+      "file": "inspection-and-source-provenance.json",
+      "bytes": 20675,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/coverage-matrix/0",
+      "file": "coverage-matrix.csv",
+      "bytes": 8555,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/coverage-matrix/1",
+      "file": "coverage-matrix.json",
+      "bytes": 29618,
+      "result": "PASS"
+    },
+    {
+      "label": "dataset/coverage-matrix/2",
+      "file": "coverage-matrix.png",
+      "bytes": 450542,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/cleaning-policy/0",
+      "file": "cleaning-policy.csv",
+      "bytes": 774,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/cleaning-policy/1",
+      "file": "cleaning-policy.json",
+      "bytes": 1103,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/before-and-after-cleaning/0",
+      "file": "before-and-after-cleaning.csv",
+      "bytes": 34210,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/before-and-after-cleaning/1",
+      "file": "before-and-after-cleaning.json",
+      "bytes": 132998,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/recorded-integrity-checks/0",
+      "file": "recorded-integrity-checks.csv",
+      "bytes": 250,
+      "result": "PASS"
+    },
+    {
+      "label": "cleaning/recorded-integrity-checks/1",
+      "file": "recorded-integrity-checks.json",
+      "bytes": 426,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/queue-and-stop-through-the-day/0",
+      "file": "queue-and-stop-through-the-day.csv",
+      "bytes": 10250,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/queue-and-stop-through-the-day/1",
+      "file": "queue-and-stop-through-the-day.json",
+      "bytes": 30160,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/queue-and-stop-through-the-day/2",
+      "file": "queue-and-stop-through-the-day.png",
+      "bytes": 102315,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/hourly-density-profile/0",
+      "file": "hourly-density-profile.csv",
+      "bytes": 389,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/hourly-density-profile/1",
+      "file": "hourly-density-profile.json",
+      "bytes": 1122,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/hourly-density-profile/2",
+      "file": "hourly-density-profile.png",
+      "bytes": 93276,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-heatmap/0",
+      "file": "density-heatmap.csv",
+      "bytes": 31263,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-heatmap/1",
+      "file": "density-heatmap.json",
+      "bytes": 98989,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-heatmap/2",
+      "file": "density-heatmap.png",
+      "bytes": 518632,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-distributions/0",
+      "file": "density-distributions.csv",
+      "bytes": 304,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-distributions/1",
+      "file": "density-distributions.json",
+      "bytes": 908,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/density-distributions/2",
+      "file": "density-distributions.png",
+      "bytes": 70853,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/peak-hours/0",
+      "file": "peak-hours.csv",
+      "bytes": 679,
+      "result": "PASS"
+    },
+    {
+      "label": "patterns/peak-hours/1",
+      "file": "peak-hours.json",
+      "bytes": 1182,
+      "result": "PASS"
+    },
+    {
+      "label": "features/chronological-date-split/0",
+      "file": "chronological-date-split.csv",
+      "bytes": 1248,
+      "result": "PASS"
+    },
+    {
+      "label": "features/chronological-date-split/1",
+      "file": "chronological-date-split.json",
+      "bytes": 1904,
+      "result": "PASS"
+    },
+    {
+      "label": "features/feature-dictionary-and-training-order/0",
+      "file": "feature-dictionary-and-training-order.csv",
+      "bytes": 1735,
+      "result": "PASS"
+    },
+    {
+      "label": "features/feature-dictionary-and-training-order/1",
+      "file": "feature-dictionary-and-training-order.json",
+      "bytes": 3264,
+      "result": "PASS"
+    },
+    {
+      "label": "features/frozen-target-thresholds/0",
+      "file": "frozen-target-thresholds.csv",
+      "bytes": 468,
+      "result": "PASS"
+    },
+    {
+      "label": "features/frozen-target-thresholds/1",
+      "file": "frozen-target-thresholds.json",
+      "bytes": 823,
+      "result": "PASS"
+    },
+    {
+      "label": "features/label-balance/0",
+      "file": "label-balance.csv",
+      "bytes": 662,
+      "result": "PASS"
+    },
+    {
+      "label": "features/label-balance/1",
+      "file": "label-balance.json",
+      "bytes": 1146,
+      "result": "PASS"
+    },
+    {
+      "label": "features/future-stop-density-distribution/0",
+      "file": "future-stop-density-distribution.csv",
+      "bytes": 303,
+      "result": "PASS"
+    },
+    {
+      "label": "features/future-stop-density-distribution/1",
+      "file": "future-stop-density-distribution.json",
+      "bytes": 907,
+      "result": "PASS"
+    },
+    {
+      "label": "features/future-stop-density-distribution/2",
+      "file": "future-stop-density-distribution.png",
+      "bytes": 76262,
+      "result": "PASS"
+    },
+    {
+      "label": "features/temporal-eligibility-and-leakage-checks/0",
+      "file": "temporal-eligibility-and-leakage-checks.csv",
+      "bytes": 4803,
+      "result": "PASS"
+    },
+    {
+      "label": "features/temporal-eligibility-and-leakage-checks/1",
+      "file": "temporal-eligibility-and-leakage-checks.json",
+      "bytes": 6611,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/choosing-the-number-of-regimes/0",
+      "file": "choosing-the-number-of-regimes.csv",
+      "bytes": 5480,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/choosing-the-number-of-regimes/1",
+      "file": "choosing-the-number-of-regimes.json",
+      "bytes": 7680,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/choosing-the-number-of-regimes/2",
+      "file": "choosing-the-number-of-regimes.png",
+      "bytes": 99930,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/elbow-diagnostic/0",
+      "file": "elbow-diagnostic.csv",
+      "bytes": 5480,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/elbow-diagnostic/1",
+      "file": "elbow-diagnostic.json",
+      "bytes": 7680,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/elbow-diagnostic/2",
+      "file": "elbow-diagnostic.png",
+      "bytes": 96639,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/centroids-in-original-units/0",
+      "file": "centroids-in-original-units.csv",
+      "bytes": 491,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/centroids-in-original-units/1",
+      "file": "centroids-in-original-units.json",
+      "bytes": 697,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/queue-versus-stop-density/0",
+      "file": "queue-versus-stop-density.csv",
+      "bytes": 214829,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/queue-versus-stop-density/1",
+      "file": "queue-versus-stop-density.json",
+      "bytes": 754758,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/queue-versus-stop-density/2",
+      "file": "queue-versus-stop-density.png",
+      "bytes": 264306,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-hour/0",
+      "file": "regime-share-by-hour.csv",
+      "bytes": 754,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-hour/1",
+      "file": "regime-share-by-hour.json",
+      "bytes": 1445,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-hour/2",
+      "file": "regime-share-by-hour.png",
+      "bytes": 71516,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-approach/0",
+      "file": "regime-share-by-approach.csv",
+      "bytes": 175,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-approach/1",
+      "file": "regime-share-by-approach.json",
+      "bytes": 298,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/regime-share-by-approach/2",
+      "file": "regime-share-by-approach.png",
+      "bytes": 76466,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/kmeans-worked-example/0",
+      "file": "kmeans-worked-example.csv",
+      "bytes": 659,
+      "result": "PASS"
+    },
+    {
+      "label": "regimes/kmeans-worked-example/1",
+      "file": "kmeans-worked-example.json",
+      "bytes": 1414,
+      "result": "PASS"
+    },
+    {
+      "label": "models/frozen-test-comparison/0",
+      "file": "frozen-test-comparison.csv",
+      "bytes": 582,
+      "result": "PASS"
+    },
+    {
+      "label": "models/frozen-test-comparison/1",
+      "file": "frozen-test-comparison.json",
+      "bytes": 1024,
+      "result": "PASS"
+    },
+    {
+      "label": "models/frozen-test-comparison/2",
+      "file": "frozen-test-comparison.png",
+      "bytes": 71712,
+      "result": "PASS"
+    },
+    {
+      "label": "models/all-validation-configurations/0",
+      "file": "all-validation-configurations.csv",
+      "bytes": 1804,
+      "result": "PASS"
+    },
+    {
+      "label": "models/all-validation-configurations/1",
+      "file": "all-validation-configurations.json",
+      "bytes": 3796,
+      "result": "PASS"
+    },
+    {
+      "label": "models/confusion-matrix/0",
+      "file": "confusion-matrix.csv",
+      "bytes": 121,
+      "result": "PASS"
+    },
+    {
+      "label": "models/confusion-matrix/1",
+      "file": "confusion-matrix.json",
+      "bytes": 258,
+      "result": "PASS"
+    },
+    {
+      "label": "models/per-class-metrics/0",
+      "file": "per-class-metrics.csv",
+      "bytes": 285,
+      "result": "PASS"
+    },
+    {
+      "label": "models/per-class-metrics/1",
+      "file": "per-class-metrics.json",
+      "bytes": 460,
+      "result": "PASS"
+    },
+    {
+      "label": "models/knn-worked-example/0",
+      "file": "knn-worked-example.csv",
+      "bytes": 858,
+      "result": "PASS"
+    },
+    {
+      "label": "models/knn-worked-example/1",
+      "file": "knn-worked-example.json",
+      "bytes": 1939,
+      "result": "PASS"
+    },
+    {
+      "label": "timeline/prediction-timeline/0",
+      "file": "prediction-timeline.csv",
+      "bytes": 79429,
+      "result": "PASS"
+    },
+    {
+      "label": "timeline/prediction-timeline/1",
+      "file": "prediction-timeline.json",
+      "bytes": 249297,
+      "result": "PASS"
+    },
+    {
+      "label": "timeline/prediction-timeline/2",
+      "file": "prediction-timeline.png",
+      "bytes": 94690,
+      "result": "PASS"
+    },
+    {
+      "label": "Predictor scenario",
+      "file": "prediction-scenario.json",
+      "bytes": 5051,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/live-inputs/0",
+      "file": "live-inputs.csv",
+      "bytes": 394,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/live-inputs/1",
+      "file": "live-inputs.json",
+      "bytes": 1111,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/live-result/0",
+      "file": "live-result.csv",
+      "bytes": 3048,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/live-result/1",
+      "file": "live-result.json",
+      "bytes": 4368,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/predictor-verification/0",
+      "file": "predictor-verification.csv",
+      "bytes": 141,
+      "result": "PASS"
+    },
+    {
+      "label": "predictor/predictor-verification/1",
+      "file": "predictor-verification.json",
+      "bytes": 280,
+      "result": "PASS"
+    },
+    {
+      "label": "schema/star-schema/0",
+      "file": "star-schema.csv",
+      "bytes": 3216,
+      "result": "PASS"
+    },
+    {
+      "label": "schema/star-schema/1",
+      "file": "star-schema.json",
+      "bytes": 5136,
+      "result": "PASS"
+    },
+    {
+      "label": "schema/star-schema/2",
+      "file": "star-schema.png",
+      "bytes": 279399,
+      "result": "PASS"
+    },
+    {
+      "label": "schema/table-columns/0",
+      "file": "table-columns.csv",
+      "bytes": 398,
+      "result": "PASS"
+    },
+    {
+      "label": "schema/table-columns/1",
+      "file": "table-columns.json",
+      "bytes": 1085,
+      "result": "PASS"
+    },
+    {
+      "label": "sql/sql-editor/0",
+      "file": "sql-editor.csv",
+      "bytes": 2576,
+      "result": "PASS"
+    },
+    {
+      "label": "sql/sql-editor/1",
+      "file": "sql-editor.json",
+      "bytes": 2768,
+      "result": "PASS"
+    },
+    {
+      "label": "sql/sql-results/0",
+      "file": "sql-results.csv",
+      "bytes": 428,
+      "result": "PASS"
+    },
+    {
+      "label": "sql/sql-results/1",
+      "file": "sql-results.json",
+      "bytes": 891,
+      "result": "PASS"
+    },
+    {
+      "label": "sql/sql-results/2",
+      "file": "sql-results.png",
+      "bytes": 71194,
+      "result": "PASS"
+    },
+    {
+      "label": "exports/export-library/0",
+      "file": "export-library.csv",
+      "bytes": 7885,
+      "result": "PASS"
+    },
+    {
+      "label": "exports/export-library/1",
+      "file": "export-library.json",
+      "bytes": 13190,
+      "result": "PASS"
+    },
+    {
+      "label": "about/methodology/0",
+      "file": "methodology.csv",
+      "bytes": 1643,
+      "result": "PASS"
+    },
+    {
+      "label": "about/methodology/1",
+      "file": "methodology.json",
+      "bytes": 2011,
+      "result": "PASS"
+    },
+    {
+      "label": "about/dataset-licence-and-provenance/0",
+      "file": "dataset-licence-and-provenance.csv",
+      "bytes": 430,
+      "result": "PASS"
+    },
+    {
+      "label": "about/dataset-licence-and-provenance/1",
+      "file": "dataset-licence-and-provenance.json",
+      "bytes": 561,
+      "result": "PASS"
+    },
+    {
+      "label": "about/references/0",
+      "file": "references.csv",
+      "bytes": 150,
+      "result": "PASS"
+    },
+    {
+      "label": "about/references/1",
+      "file": "references.json",
+      "bytes": 203,
+      "result": "PASS"
+    },
+    {
+      "label": "guide/guided-tour/0",
+      "file": "guided-tour.csv",
+      "bytes": 227,
+      "result": "PASS"
+    },
+    {
+      "label": "guide/guided-tour/1",
+      "file": "guided-tour.json",
+      "bytes": 421,
+      "result": "PASS"
+    },
+    {
+      "label": "guide/reader-guide/0",
+      "file": "reader-guide.csv",
+      "bytes": 1643,
+      "result": "PASS"
+    },
+    {
+      "label": "guide/reader-guide/1",
+      "file": "reader-guide.json",
+      "bytes": 2011,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/checksums.json",
+      "file": "checksums.json",
+      "bytes": 396,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/class_balance.json",
+      "file": "class_balance.json",
+      "bytes": 1014,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/cleaning_audit.json",
+      "file": "cleaning_audit.json",
+      "bytes": 213883,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/cleaning_rows.json",
+      "file": "cleaning_rows.json",
+      "bytes": 27752,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/confusion_matrices.json",
+      "file": "confusion_matrices.json",
+      "bytes": 1195,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/coverage_matrix.json",
+      "file": "coverage_matrix.json",
+      "bytes": 7857,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/dataset_profile.json",
+      "file": "dataset_profile.json",
+      "bytes": 19535,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/eda.json",
+      "file": "eda.json",
+      "bytes": 349590,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/eda_timeseries.json",
+      "file": "eda_timeseries.json",
+      "bytes": 2115979,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/export_audit.json",
+      "file": "export_audit.json",
+      "bytes": 2957,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/feature_dictionary.json",
+      "file": "feature_dictionary.json",
+      "bytes": 1758,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/heatmap_hour_date.json",
+      "file": "heatmap_hour_date.json",
+      "bytes": 154802,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/histograms.json",
+      "file": "histograms.json",
+      "bytes": 26100,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/hourly_profile.json",
+      "file": "hourly_profile.json",
+      "bytes": 8710,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/kmeans.json",
+      "file": "kmeans.json",
+      "bytes": 13651,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/kmeans_model.json",
+      "file": "kmeans_model.json",
+      "bytes": 507,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/kmeans_scatter_sample.json",
+      "file": "kmeans_scatter_sample.json",
+      "bytes": 159934,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/knn_sample.json",
+      "file": "knn_sample.json",
+      "bytes": 2598272,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/methodology.json",
+      "file": "methodology.json",
+      "bytes": 2156,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/metrics.json",
+      "file": "metrics.json",
+      "bytes": 7209,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/per_class_metrics.json",
+      "file": "per_class_metrics.json",
+      "bytes": 613,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/phase5_checks.json",
+      "file": "phase5_checks.json",
+      "bytes": 6164,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/predictor_checks.json",
+      "file": "predictor_checks.json",
+      "bytes": 5536,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/queries.sql",
+      "file": "queries.sql",
+      "bytes": 2587,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/query_results.json",
+      "file": "query_results.json",
+      "bytes": 44707,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/regime_by_approach.json",
+      "file": "regime_by_approach.json",
+      "bytes": 805,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/regime_by_hour.json",
+      "file": "regime_by_hour.json",
+      "bytes": 10699,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/sample_rows.csv",
+      "file": "sample_rows.csv",
+      "bytes": 2877,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/schema.sql",
+      "file": "schema.sql",
+      "bytes": 2871,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/schema_meta.json",
+      "file": "schema_meta.json",
+      "bytes": 3028,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/split.json",
+      "file": "split.json",
+      "bytes": 2428,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/summary.md",
+      "file": "summary.md",
+      "bytes": 1043,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/target_histogram.json",
+      "file": "target_histogram.json",
+      "bytes": 8553,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/thresholds.json",
+      "file": "thresholds.json",
+      "bytes": 526,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/timeline.json",
+      "file": "timeline.json",
+      "bytes": 3648583,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/timeline_sample.json",
+      "file": "timeline_sample.json",
+      "bytes": 1107385,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/validation_grid.json",
+      "file": "validation_grid.json",
+      "bytes": 8355,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/warehouse_audit.json",
+      "file": "warehouse_audit.json",
+      "bytes": 1849,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/warehouse_small.db",
+      "file": "warehouse_small.db",
+      "bytes": 8605696,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/warehouse_small_metadata.json",
+      "file": "warehouse_small_metadata.json",
+      "bytes": 544,
+      "result": "PASS"
+    },
+    {
+      "label": "/data/worked_examples.json",
+      "file": "worked_examples.json",
+      "bytes": 2861,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_approach_1_hour_date_heatmap.png",
+      "file": "eda_approach_1_hour_date_heatmap.png",
+      "bytes": 321071,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_approach_2_hour_date_heatmap.png",
+      "file": "eda_approach_2_hour_date_heatmap.png",
+      "bytes": 320772,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_approach_3_hour_date_heatmap.png",
+      "file": "eda_approach_3_hour_date_heatmap.png",
+      "bytes": 323564,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_coverage_per_day_camera.png",
+      "file": "eda_coverage_per_day_camera.png",
+      "bytes": 868293,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_hourly_mean_by_camera.png",
+      "file": "eda_hourly_mean_by_camera.png",
+      "bytes": 382927,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_one_day_camera_densities.png",
+      "file": "eda_one_day_camera_densities.png",
+      "bytes": 1457031,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/eda_queue_stop_histograms.png",
+      "file": "eda_queue_stop_histograms.png",
+      "bytes": 183343,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_kmeans_elbow.png",
+      "file": "model_kmeans_elbow.png",
+      "bytes": 136596,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_kmeans_queue_stop_scatter.png",
+      "file": "model_kmeans_queue_stop_scatter.png",
+      "bytes": 1644323,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_kmeans_regime_share_by_hour.png",
+      "file": "model_kmeans_regime_share_by_hour.png",
+      "bytes": 121601,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_kmeans_silhouette.png",
+      "file": "model_kmeans_silhouette.png",
+      "bytes": 106509,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_test_comparison.png",
+      "file": "model_test_comparison.png",
+      "bytes": 73844,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_test_confusion_matrices.png",
+      "file": "model_test_confusion_matrices.png",
+      "bytes": 295725,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/model_test_prediction_timeline.png",
+      "file": "model_test_prediction_timeline.png",
+      "bytes": 230044,
+      "result": "PASS"
+    },
+    {
+      "label": "/charts/star_schema.png",
+      "file": "star_schema.png",
+      "bytes": 359904,
+      "result": "PASS"
+    },
+    {
+      "label": "/camera_minute.csv.gz",
+      "file": "camera_minute.csv.gz",
+      "bytes": 14472075,
+      "result": "PASS"
+    },
+    {
+      "label": "Summary report",
+      "file": "summary.md",
+      "bytes": 1043,
+      "result": "PASS"
+    },
+    {
+      "label": "Complete ZIP",
+      "file": "delhi-traffic-report-bundle.zip",
+      "bytes": 13610918,
+      "result": "PASS"
+    },
+    {
+      "label": "Global report bundle",
+      "file": "delhi-traffic-report-bundle.zip",
+      "bytes": 13610918,
+      "result": "PASS"
+    },
+    {
+      "label": "Pipeline stage",
+      "file": "pipeline-stage.json",
+      "bytes": 245,
+      "result": "PASS"
+    }
+  ],
+  "interactions": [
+    {
+      "test": "SQL preset 1",
+      "result": "PASS"
+    },
+    {
+      "test": "SQL preset 2",
+      "result": "PASS"
+    },
+    {
+      "test": "SQL preset 3",
+      "result": "PASS"
+    },
+    {
+      "test": "SQL preset 4",
+      "result": "PASS"
+    },
+    {
+      "test": "SQL preset 5",
+      "result": "PASS"
+    },
+    {
+      "test": "SQL two-column automatic chart",
+      "result": "PASS"
+    },
+    {
+      "test": "Command palette keyboard navigation",
+      "result": "PASS"
+    },
+    {
+      "test": "Camera and partition filters narrow observation data",
+      "result": "PASS"
+    },
+    {
+      "test": "Interactive schema table selection",
+      "result": "PASS"
+    },
+    {
+      "test": "Guided tutorial stepper",
+      "result": "PASS"
+    },
+    {
+      "test": "Deep-link page refresh",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

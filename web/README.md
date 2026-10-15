@@ -1,30 +1,28 @@
-# Delhi Traffic Intelligence — Overview review
+# Delhi Traffic Intelligence
 
-React + Vite + TypeScript, Recharts, sql.js and JSZip. Static files only; no backend. No UI kit.
+Static React + Vite + TypeScript dashboard with Recharts, sql.js and JSZip. All sections are implemented using frozen pipeline outputs; no backend or runtime access outside `web/public/` is required. Existing layout and theme tokens are retained.
 
-## Run
+## Run and deploy
 
-From `web/`: `npm ci`, then `npm run dev`. Build with `npm run build`; check exported-data consistency with `npm run check:data`.
+From `web/`, run `npm ci`, `npm run build`, then `npm run preview`. For development use `npm run dev`.
 
-Vercel: select **web** as the root directory, Vite as the framework, `npm run build` as the build command and `dist` as the output. Hash routing allows direct section URLs without an SPA rewrite that could mask missing data files.
+Vercel settings: **Root directory = web**, **Framework = Vite**, **Build command = npm run build**, **Output directory = dist**. `vercel.json` supplies the SPA rewrite for BrowserRouter deep links and refreshes. Assets use the Vite base URL. The SQLite WASM binary is served locally from `public/sql-wasm.wasm`.
 
-## Current milestone
+## Refresh exports
 
-Only Overview and its shared shell are implemented pending design approval. Navigation to later sections shows an explicit review gate. Both themes, responsive sidebar/drawer, command search, scoped coverage filters, source captions, panel CSV/JSON, chart PNG, pipeline details and a client-side report bundle are available. The bundle contains existing exported data plus generated Markdown/JSON summaries. No model fitting or pipeline phases are rerun.
+From the repository root run `.venv/Scripts/python.exe src/export_web.py`. The script reads processed Parquet, saved models, SQL, charts and artifacts; it never fits a model, touches raw data, or changes artifacts/models. It verifies frozen-file hashes, runs warehouse integrity checks and prints every data-file size. Derived JSON is rounded to four decimals; copied source artifacts retain their exact precision. Total `public/data/` must stay below 25,000,000 bytes and its SQLite file below 15,000,000 bytes.
 
-`REFERENCE_NOTES.md` records the rendered reference study and future parity plan. `DATA_MAP.md` lists every source file and nested key. To refresh the inventory/contracts after exports change, run `../.venv/Scripts/python.exe scripts/inventory.py` from this directory. The generated TypeScript contracts describe the current JSON; the loader checks HTTP/JSON failures and renders missing-file states. They are not a general-purpose runtime schema validator.
+Charts live in `public/charts/`. The complete cleaned CSV is gzip compressed at `public/camera_minute.csv.gz`. `public/data/manifest.json` drives download cards and the complete ZIP. No academic PDF or pipeline execution timestamp was present; both omissions are disclosed in the UI.
 
-## Scope and interpretation
+## Verification
 
-- Source records count wide epoch rows. Cleaning separately counts camera observations.
-- Camera/approach/partition filters affect clean camera-minutes, observed days/cameras and coverage. Raw totals, train regimes, pipeline totals and saved test scores stay global and say so.
-- “Best KNN” compares already-saved test scores descriptively. It does not retune or select a model on test.
-- Regime mosaic areas represent training shares. Forecast classes have separate fixed semantic colours.
-- Artifact run timestamp is absent. Filesystem modification dates are deliberately not substituted.
-- The browser database is systematically sampled. Full-warehouse totals come from warehouse audit/query artifacts.
-- The source profile inspects one day. It cannot establish all-day validity by itself.
-- Fonts load from Google Fonts with a system fallback. All data, computation and chart exports stay local to the browser.
+- `npm run check:data`: existing artifact/warehouse consistency checks.
+- `npm run check:completion`: predictor agreement on 20 deterministic test rows, exact Overview metric reconciliation, file-format/size validation, all five SQL presets, and size budget. Writes `qa-evidence.json`.
+- Start `npm run preview -- --port 4173`, then `npm run check:browser`: Playwright uses installed Microsoft Edge, checks all routes at 1440px and 768px in both themes, downloads panel CSV/JSON/PNG and library assets, validates ZIP contents, and exercises filters, SQL, inference, schema and search. Writes `qa-browser.json`, `qa-screenshots/` and ignored `qa-downloads/`.
+- `COMPLETION_CHECKLIST.md` records the initial audit, section completion and final evidence.
 
-## Remaining after review
+The browser predictor uses a stratified 5,000-row TRAIN sample. JS matches the Python sample reference on all 20 verification rows for both variants. Agreement with the frozen full-training model is separately reported (KNN-A 85%; KNN-B 80%); this approximation must not be confused with test accuracy or full-model replication.
 
-Implement the remaining analysis pages, reader guide, full artifact library, live KNN and SQL UI; add available CSV/chart/report assets to the export library; complete reference parity and final responsive/download checks. No PDF is currently exported.
+Global camera, approach and partition filters apply to observational data. Saved model scores, train-fit centroids, configuration selection and single-day source inspection keep their labelled scope. SQL executes the user's query on the sampled database; live inference has separate scenario inputs. Search/sort within evidence tables is preserved in panel data exports; charts retain their labelled context.
+
+`REFERENCE_NOTES.md` preserves the original reference inspection and milestone history. `src/data/resources.ts` defines typed compact table exports; `artifacts.generated.ts` preserves the source-artifact contracts. Source captions identify each panel's evidence. Loading, filtered-empty and error states are explicit.

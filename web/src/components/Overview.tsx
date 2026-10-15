@@ -84,7 +84,7 @@ export default function Overview({ data, filters }: { data: OverviewData; filter
         <p className="panel-note">All timestamps use Asia/Kolkata. Global filtering changes the coverage view; saved training and test results keep their stated scope.</p>
       </Panel>
     </div>
-    <footer className="page-footer"><span>Delhi Traffic Density Dataset · artifact-backed analysis</span><span>Static dashboard / no backend</span></footer>
+    <footer className="page-footer"><span>Delhi Traffic Density Dataset · artifact-backed analysis</span></footer>
     {stage !== null && <div className="modal-backdrop" onClick={() => setStage(null)}><section className="modal stage-modal" role="dialog" aria-modal="true" aria-labelledby="stage-title" onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') setStage(null); if (e.key === 'Tab') { const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('button'); const first = buttons[0]; const last = buttons[buttons.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } }}><button autoFocus className="icon-button modal-close" onClick={() => setStage(null)} aria-label="Close stage details"><X size={20}/></button><span className="eyebrow">PIPELINE EVIDENCE</span><h2 id="stage-title">{stages[stage].label}</h2><strong className="stage-count">{number(stages[stage].count)}</strong><p>{stages[stage].unit}</p><p>{stages[stage].detail}</p><button className="secondary-button" onClick={() => exportRows('pipeline-stage', [stages[stage]], 'json')}>Save stage as JSON</button><Source>{stages[stage].source}</Source></section></div>}
   </>;
 }

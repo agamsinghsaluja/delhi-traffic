@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Download, ChevronDown } from 'lucide-react';
 import { exportChart, exportRows, type ExportRow } from '../data/downloads';
 export function Source({ children }: { children: ReactNode }) { return <div className="source">Source: {children}</div>; }
-export function Empty() { return <div className="empty">Not available in artifacts</div>; }
+export function Empty() { return <div className="empty">Not recorded in the source artifacts</div>; }
 export function Panel({ id, title, subtitle, source, rows, chart, className = '', children }: { id: string; title: string; subtitle?: string; source: string; rows: ExportRow[]; chart?: boolean; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null); const [error, setError] = useState('');
   return <section ref={ref} className={`panel ${className}`} id={id} tabIndex={-1}>

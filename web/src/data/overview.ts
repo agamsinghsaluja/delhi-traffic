@@ -1,9 +1,9 @@
 import type { OverviewData } from './load';
 export type Filters = { camera: string; approach: string; partition: 'all' | 'train' | 'val' | 'test' };
 export const initialFilters: Filters = { camera: 'all', approach: 'all', partition: 'all' };
-export const number = (value: number | undefined | null) => value == null || !Number.isFinite(value) ? 'Not available in artifacts' : new Intl.NumberFormat('en-IN').format(value);
-export const percent = (value: number | undefined | null, digits = 1) => value == null || !Number.isFinite(value) ? 'Not available in artifacts' : `${(value * 100).toFixed(digits)}%`;
-export const dateLabel = (value?: string) => value ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(`${value.slice(0, 10)}T12:00:00+05:30`)) : 'Not available in artifacts';
+export const number = (value: number | undefined | null) => value == null || !Number.isFinite(value) ? 'Not recorded in the source artifacts' : new Intl.NumberFormat('en-IN').format(value);
+export const percent = (value: number | undefined | null, digits = 1) => value == null || !Number.isFinite(value) ? 'Not recorded in the source artifacts' : `${(value * 100).toFixed(digits)}%`;
+export const dateLabel = (value?: string) => value ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(`${value.slice(0, 10)}T12:00:00+05:30`)) : 'Not recorded in the source artifacts';
 export function selectOverview(data: OverviewData, filters: Filters) {
   const audit = data['cleaning_audit.json'];
   const eda = data['eda.json'];

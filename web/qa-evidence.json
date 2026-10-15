@@ -1,0 +1,366 @@
+{
+  "agreement": [
+    {
+      "model": "KNN-A",
+      "rows": 20,
+      "python_sample_agreement_percent": 100,
+      "frozen_full_model_agreement_percent": 85
+    },
+    {
+      "model": "KNN-B",
+      "rows": 20,
+      "python_sample_agreement_percent": 100,
+      "frozen_full_model_agreement_percent": 80
+    }
+  ],
+  "overview_comparison": [
+    {
+      "model": "Majority",
+      "overview_macro_f1": 0.15603447245430965,
+      "artifact_macro_f1": 0.15603447245430965,
+      "overview_accuracy": 0.30557116104868914,
+      "artifact_accuracy": 0.30557116104868914
+    },
+    {
+      "model": "Persistence",
+      "overview_macro_f1": 0.7716537310785526,
+      "artifact_macro_f1": 0.7716537310785526,
+      "overview_accuracy": 0.7758426966292135,
+      "artifact_accuracy": 0.7758426966292135
+    },
+    {
+      "model": "KNN-A",
+      "overview_macro_f1": 0.6321446928574428,
+      "artifact_macro_f1": 0.6321446928574428,
+      "overview_accuracy": 0.6280196629213484,
+      "artifact_accuracy": 0.6280196629213484
+    },
+    {
+      "model": "KNN-B",
+      "overview_macro_f1": 0.6298574120628805,
+      "artifact_macro_f1": 0.6298574120628805,
+      "overview_accuracy": 0.6259129213483146,
+      "artifact_accuracy": 0.6259129213483146
+    }
+  ],
+  "downloads": [
+    {
+      "path": "data/checksums.json",
+      "bytes": 396,
+      "result": "PASS"
+    },
+    {
+      "path": "data/class_balance.json",
+      "bytes": 1014,
+      "result": "PASS"
+    },
+    {
+      "path": "data/cleaning_audit.json",
+      "bytes": 213883,
+      "result": "PASS"
+    },
+    {
+      "path": "data/cleaning_rows.json",
+      "bytes": 27752,
+      "result": "PASS"
+    },
+    {
+      "path": "data/confusion_matrices.json",
+      "bytes": 1195,
+      "result": "PASS"
+    },
+    {
+      "path": "data/coverage_matrix.json",
+      "bytes": 7857,
+      "result": "PASS"
+    },
+    {
+      "path": "data/dataset_profile.json",
+      "bytes": 19535,
+      "result": "PASS"
+    },
+    {
+      "path": "data/eda.json",
+      "bytes": 349590,
+      "result": "PASS"
+    },
+    {
+      "path": "data/eda_timeseries.json",
+      "bytes": 2115979,
+      "result": "PASS"
+    },
+    {
+      "path": "data/export_audit.json",
+      "bytes": 2957,
+      "result": "PASS"
+    },
+    {
+      "path": "data/feature_dictionary.json",
+      "bytes": 1758,
+      "result": "PASS"
+    },
+    {
+      "path": "data/heatmap_hour_date.json",
+      "bytes": 154802,
+      "result": "PASS"
+    },
+    {
+      "path": "data/histograms.json",
+      "bytes": 26100,
+      "result": "PASS"
+    },
+    {
+      "path": "data/hourly_profile.json",
+      "bytes": 8710,
+      "result": "PASS"
+    },
+    {
+      "path": "data/kmeans.json",
+      "bytes": 13651,
+      "result": "PASS"
+    },
+    {
+      "path": "data/kmeans_model.json",
+      "bytes": 507,
+      "result": "PASS"
+    },
+    {
+      "path": "data/kmeans_scatter_sample.json",
+      "bytes": 159934,
+      "result": "PASS"
+    },
+    {
+      "path": "data/knn_sample.json",
+      "bytes": 2598272,
+      "result": "PASS"
+    },
+    {
+      "path": "data/methodology.json",
+      "bytes": 2156,
+      "result": "PASS"
+    },
+    {
+      "path": "data/metrics.json",
+      "bytes": 7209,
+      "result": "PASS"
+    },
+    {
+      "path": "data/per_class_metrics.json",
+      "bytes": 613,
+      "result": "PASS"
+    },
+    {
+      "path": "data/phase5_checks.json",
+      "bytes": 6164,
+      "result": "PASS"
+    },
+    {
+      "path": "data/predictor_checks.json",
+      "bytes": 5536,
+      "result": "PASS"
+    },
+    {
+      "path": "data/queries.sql",
+      "bytes": 2587,
+      "result": "PASS"
+    },
+    {
+      "path": "data/query_results.json",
+      "bytes": 44707,
+      "result": "PASS"
+    },
+    {
+      "path": "data/regime_by_approach.json",
+      "bytes": 805,
+      "result": "PASS"
+    },
+    {
+      "path": "data/regime_by_hour.json",
+      "bytes": 10699,
+      "result": "PASS"
+    },
+    {
+      "path": "data/sample_rows.csv",
+      "bytes": 2877,
+      "result": "PASS"
+    },
+    {
+      "path": "data/schema.sql",
+      "bytes": 2871,
+      "result": "PASS"
+    },
+    {
+      "path": "data/schema_meta.json",
+      "bytes": 3028,
+      "result": "PASS"
+    },
+    {
+      "path": "data/split.json",
+      "bytes": 2428,
+      "result": "PASS"
+    },
+    {
+      "path": "data/summary.md",
+      "bytes": 1043,
+      "result": "PASS"
+    },
+    {
+      "path": "data/target_histogram.json",
+      "bytes": 8553,
+      "result": "PASS"
+    },
+    {
+      "path": "data/thresholds.json",
+      "bytes": 526,
+      "result": "PASS"
+    },
+    {
+      "path": "data/timeline.json",
+      "bytes": 3648583,
+      "result": "PASS"
+    },
+    {
+      "path": "data/timeline_sample.json",
+      "bytes": 1107385,
+      "result": "PASS"
+    },
+    {
+      "path": "data/validation_grid.json",
+      "bytes": 8355,
+      "result": "PASS"
+    },
+    {
+      "path": "data/warehouse_audit.json",
+      "bytes": 1849,
+      "result": "PASS"
+    },
+    {
+      "path": "data/warehouse_small.db",
+      "bytes": 8605696,
+      "result": "PASS"
+    },
+    {
+      "path": "data/warehouse_small_metadata.json",
+      "bytes": 544,
+      "result": "PASS"
+    },
+    {
+      "path": "data/worked_examples.json",
+      "bytes": 2861,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_approach_1_hour_date_heatmap.png",
+      "bytes": 321071,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_approach_2_hour_date_heatmap.png",
+      "bytes": 320772,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_approach_3_hour_date_heatmap.png",
+      "bytes": 323564,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_coverage_per_day_camera.png",
+      "bytes": 868293,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_hourly_mean_by_camera.png",
+      "bytes": 382927,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_one_day_camera_densities.png",
+      "bytes": 1457031,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/eda_queue_stop_histograms.png",
+      "bytes": 183343,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_kmeans_elbow.png",
+      "bytes": 136596,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_kmeans_queue_stop_scatter.png",
+      "bytes": 1644323,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_kmeans_regime_share_by_hour.png",
+      "bytes": 121601,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_kmeans_silhouette.png",
+      "bytes": 106509,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_test_comparison.png",
+      "bytes": 73844,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_test_confusion_matrices.png",
+      "bytes": 295725,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/model_test_prediction_timeline.png",
+      "bytes": 230044,
+      "result": "PASS"
+    },
+    {
+      "path": "charts/star_schema.png",
+      "bytes": 359904,
+      "result": "PASS"
+    },
+    {
+      "path": "camera_minute.csv.gz",
+      "bytes": 2785620,
+      "result": "PASS"
+    }
+  ],
+  "sql_presets": [
+    {
+      "name": "average_density_by_hour",
+      "rows": 15,
+      "result": "PASS"
+    },
+    {
+      "name": "regime_frequency_by_approach_hour",
+      "rows": 90,
+      "result": "PASS"
+    },
+    {
+      "name": "weekday_vs_weekend",
+      "rows": 12,
+      "result": "PASS"
+    },
+    {
+      "name": "accuracy_errors_by_camera",
+      "rows": 24,
+      "result": "PASS"
+    },
+    {
+      "name": "high_class_misses_by_hour",
+      "rows": 60,
+      "result": "PASS"
+    }
+  ],
+  "total_data_bytes": 19191774,
+  "missing_evidence": [
+    "Pipeline execution timestamp is not recorded.",
+    "No academic report PDF exists in the source outputs."
+  ],
+  "sample_limitation": "Browser KNN uses 5,000 train rows versus 128,160 full training rows. Full-model disagreement is not a feature-order bug."
+}

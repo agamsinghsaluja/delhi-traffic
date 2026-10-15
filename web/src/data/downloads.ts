@@ -1,4 +1,4 @@
-import { manifest } from './manifest';
+import { resource, asset, type DownloadFile } from './resources';
 import { executiveSummary } from './overview';
 import type { OverviewData } from './load';
 export type ExportRow = Record<string, unknown>;
@@ -50,14 +50,15 @@ export async function exportChart(element: HTMLElement, name: string) {
 export async function downloadBundle(data: OverviewData) {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
+  const { files: manifest } = await resource<{files:DownloadFile[]}>('manifest.json');
   // Fail the bundle rather than silently omitting a listed source file.
   await Promise.all(manifest.map(async file => {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/${file.name}`);
+    const response = await fetch(asset(file.path));
     if (!response.ok) throw new Error(`Could not include ${file.name}`);
-    zip.file(`data/${file.name}`, await response.arrayBuffer());
+    zip.file(file.path, await response.arrayBuffer());
   }));
   const summary = executiveSummary(data);
-  zip.file('summary.md', '# Delhi Traffic Intelligence\n\n' + summary.join('\n\n') + '\n\nSource: cleaning_audit.json, eda.json, kmeans.json, metrics.json.\n\nThis bundle includes the current exported data. Chart PNGs, source CSVs and report PDF are not available in this snapshot. Pipeline run timestamp: Not available in artifacts.');
+  zip.file('summary.md', '# Delhi Traffic Intelligence\n\n' + summary.join('\n\n') + '\n\nSource: cleaning_audit.json, eda.json, kmeans.json, metrics.json.\n\nThe bundle includes every file in the manifest. The complete cleaned CSV is gzip compressed; the SQLite database and browser training set are samples. No academic PDF was supplied. Pipeline run timestamp is not recorded in the source artifacts.');
   zip.file('summary.json', JSON.stringify({ summary, sources: ['cleaning_audit.json', 'eda.json', 'kmeans.json', 'metrics.json'] }, null, 2));
   saveBlob(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), 'delhi-traffic-report-bundle.zip');
 }

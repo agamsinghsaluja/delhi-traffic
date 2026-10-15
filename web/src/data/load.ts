@@ -1,6 +1,6 @@
 import type { ArtifactMap } from './artifacts.generated';
 export type { ArtifactMap } from './artifacts.generated';
-export const unavailable = 'Not available in artifacts';
+export const unavailable = 'Not recorded in the source artifacts';
 export type ArtifactName = keyof ArtifactMap;
 export type LoadResult<T> = { data: T; error?: never } | { data: null; error: string };
 const cache = new Map<string, Promise<LoadResult<unknown>>>();
@@ -22,10 +22,10 @@ export async function loadSQL(name: 'schema.sql' | 'queries.sql') {
   return response.text();
 }
 export async function loadWarehouse() {
-  const [{ default: initSqlJs }, { default: wasmUrl }] = await Promise.all([import('sql.js'), import('sql.js/dist/sql-wasm.wasm?url')]);
+  const { default: initSqlJs } = await import('sql.js');
   const response = await fetch(`${import.meta.env.BASE_URL}data/warehouse_small.db`);
   if (!response.ok) throw new Error(`warehouse_small.db: HTTP ${response.status}`);
-  const SQL = await initSqlJs({ locateFile: () => wasmUrl });
+  const SQL = await initSqlJs({ locateFile: () => `${import.meta.env.BASE_URL}sql-wasm.wasm` });
   return new SQL.Database(new Uint8Array(await response.arrayBuffer()));
 }
 export const overviewNames = ['dataset_profile.json', 'cleaning_audit.json', 'eda.json', 'split.json', 'phase5_checks.json', 'kmeans.json', 'metrics.json', 'warehouse_audit.json', 'class_balance.json', 'thresholds.json'] as const;
