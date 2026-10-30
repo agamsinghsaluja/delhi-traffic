@@ -19,7 +19,7 @@ async function downloadClick(locator,label){
 }
 try{
  for(const width of [1440,768])for(const theme of ['dark','light']){
-  await page.setViewportSize({width,height:1000});await page.goto(base);await page.evaluate(theme=>localStorage.setItem('delhi-theme',theme),theme);await page.reload();await loaded();
+  await page.setViewportSize({width,height:1000});await page.goto(`${base}/overview`);await page.evaluate(theme=>localStorage.setItem('delhi-theme',theme),theme);await page.reload();await loaded();
   for(const route of names){
    // Navigate via the actual sidebar; mobile opens its drawer first.
    if(width===768)await page.getByRole('button',{name:'Open navigation',exact:true}).click();

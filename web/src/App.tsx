@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
-import { Activity, LayoutDashboard, Database, ScanLine, ChartNoAxesCombined, SlidersHorizontal, Waypoints, BrainCircuit, ChartLine, Zap, Network, SquareTerminal, FolderDown, BookOpen, CircleHelp, Search, Download, Sun, Moon, PanelLeftClose, PanelLeftOpen, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Activity, Presentation, LayoutDashboard, Database, ScanLine, ChartNoAxesCombined, SlidersHorizontal, Waypoints, BrainCircuit, ChartLine, Zap, Network, SquareTerminal, FolderDown, BookOpen, CircleHelp, Search, Download, Sun, Moon, PanelLeftClose, PanelLeftOpen, Menu, X, ArrowUpRight } from 'lucide-react';
 import { loadOverview, unavailable, type OverviewData } from './data/load';
 import { initialFilters, type Filters } from './data/overview';
 import { downloadBundle } from './data/downloads';
 import Overview from './components/Overview';
 import Sections from './components/Sections';
+import Landing from './components/Landing';
 const groups = [
-  { title: 'Overview', items: [{ id: 'overview', name: 'Overview', icon: LayoutDashboard }] },
+  { title: 'Overview', items: [{ id: 'presentation', name: 'Project Presentation', icon: Presentation }, { id: 'overview', name: 'Overview', icon: LayoutDashboard }] },
   { title: 'Data', items: [{ id: 'dataset', name: 'Dataset & Schema', icon: Database }, { id: 'cleaning', name: 'Cleaning Audit', icon: ScanLine }, { id: 'patterns', name: 'Traffic Patterns', icon: ChartNoAxesCombined }] },
   { title: 'Mining', items: [{ id: 'features', name: 'Features & Labels', icon: SlidersHorizontal }, { id: 'regimes', name: 'Traffic Regimes', icon: Waypoints }, { id: 'models', name: 'Prediction Models', icon: BrainCircuit }, { id: 'timeline', name: 'Prediction Timeline', icon: ChartLine }, { id: 'predictor', name: 'Live Predictor', icon: Zap }] },
   { title: 'Warehouse', items: [{ id: 'schema', name: 'Star Schema', icon: Network }, { id: 'sql', name: 'SQL Explorer', icon: SquareTerminal }] },
@@ -24,17 +25,18 @@ export default function App() {
   const [command, setCommand] = useState(false); const [query, setQuery] = useState('');
   const [bundling, setBundling] = useState(false); const [message, setMessage] = useState('');
   const navigate = useNavigate(); const location = useLocation(); const searchRef = useRef<HTMLInputElement>(null);
-  const page = location.pathname.slice(1) || 'overview'; const pageInfo = destinations.find(item => item.id === page);
+  const page = location.pathname.slice(1) || 'presentation'; const pageInfo = destinations.find(item => item.id === page);
   useEffect(() => { let mounted = true; loadOverview().then(result => { if (mounted) { setData(result.data); setErrors(result.errors); } }).catch(error => { if (mounted) setErrors([String(error)]); }); return () => { mounted = false; }; }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('delhi-theme', theme); } catch { /* Preferences can be blocked without blocking the dashboard. */ } }, [theme]);
-  useEffect(() => { const handler = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setCommand(value => !value); } if (event.key === 'Escape') { setCommand(false); setDrawer(false); } }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, []);
+  useEffect(() => { const handler = (event: KeyboardEvent) => { if (page !== 'presentation' && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setCommand(value => !value); } if (event.key === 'Escape') { setCommand(false); setDrawer(false); } }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler); }, [page]);
   useEffect(() => { if (command) searchRef.current?.focus(); }, [command]);
-  useEffect(() => { setDrawer(false); window.scrollTo(0, 0); }, [page]);
+  useEffect(() => { setDrawer(false); setCommand(false); const target = location.hash ? document.getElementById(location.hash.slice(1)) : null; if (target) target.scrollIntoView(); else window.scrollTo(0, 0); }, [page]);
   const toggleTheme = () => setTheme(value => value === 'dark' ? 'light' : 'dark');
   const cameras = data?.['eda.json']?.camera_ids ?? [];
   const approaches = [...new Set(cameras.map(camera => Math.ceil(camera / 2)))];
   const results = [...destinations.map(item => ({ ...item, chart: false })), ...charts.map(item => ({ ...item, icon: ChartLine, chart: true }))].filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
   function jump(id: string, chart: boolean) { setCommand(false); setQuery(''); navigate(chart ? '/overview' : `/${id}`); if (chart) requestAnimationFrame(() => { const element = document.getElementById(id); element?.scrollIntoView({ block: 'center' }); element?.focus(); }); }
+  if (page === 'presentation') return <Landing data={data} theme={theme} toggleTheme={toggleTheme} errors={errors}/>;
   return <><div className="background-orbs" aria-hidden="true"><i/><i/><i/></div><a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById("main-content")?.focus(); document.getElementById("main-content")?.scrollIntoView(); }}>Skip to content</a>
     <div className={`app-frame ${collapsed ? 'is-collapsed' : ''}`}>
       {drawer && <button className="drawer-backdrop" aria-label="Close navigation" onClick={() => setDrawer(false)}/>}

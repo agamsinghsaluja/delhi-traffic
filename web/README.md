@@ -8,6 +8,10 @@ From `web/`, run `npm ci`, `npm run build`, then `npm run preview`. For developm
 
 Vercel settings: **Root directory = web**, **Framework = Vite**, **Build command = npm run build**, **Output directory = dist**. `vercel.json` supplies the SPA rewrite for BrowserRouter deep links and refreshes. Assets use the Vite base URL. The SQLite WASM binary is served locally from `public/sql-wasm.wasm`.
 
+## Presentation entry point
+
+The root URL opens the project presentation landing page. Its chapter order is background and objectives → dataset and audit → technical method and evaluation → dashboard demonstration → testing and verification. The existing dashboard starts at `/overview`; its **Project Presentation** navigation item returns to `/presentation`, an alias of the landing page. Both pages share the theme preference. Presentation statistics and recorded checks load from the same artifact JSON as the dashboard. The optional rehearsal checklist and issue notes persist within the browser tab's session and export as explicitly manual checklist JSON.
+
 ## Refresh exports
 
 From the repository root run `.venv/Scripts/python.exe src/export_web.py`. The script reads processed Parquet, saved models, SQL, charts and artifacts; it never fits a model, touches raw data, or changes artifacts/models. It verifies frozen-file hashes, runs warehouse integrity checks and prints every data-file size. Derived JSON is rounded to four decimals; copied source artifacts retain their exact precision. Total `public/data/` must stay below 25,000,000 bytes and its SQLite file below 15,000,000 bytes.
